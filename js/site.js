@@ -80,6 +80,18 @@
   const buyBar = x => x.ticketUrl && !x.soldOut ? `<div class="buybar"><div><b>${esc(L(x.title))}</b><small>${esc([L(x.price),t().giseKisa].filter(Boolean).join(" · "))}</small></div><a class="btn btn-blue" href="${esc(x.ticketUrl)}" target="_blank" rel="noopener">${esc(t().tickets)} <span class="arr">${ARR}</span></a></div>` : "";
   const faqHtml = list => list.map(x=>`<details class="faq"><summary>${esc(x.q)}<i aria-hidden="true"></i></summary><p>${esc(x.a)}</p></details>`).join("");
   const NL_ILGI = [["Immersive deneyimler","Immersive shows"],["Atölyeler","Workshops"],["Etkinlikler & konserler","Events & concerts"],["Wellness","Wellness"],["Tasarım ürünleri & mağaza","Design store"]];
+  // bülten formu (ana sayfa + Cultural Codes sayfası; sayfada tek form olmalı — id'ler ortak)
+  const nlFormHtml = () => `<form class="nl-form nl2" onsubmit="event.preventDefault(); hatchNl(this)">
+          <label class="sr" for="nlMail">${esc(t().nlPh)}</label><input id="nlMail" type="email" required placeholder="${esc(t().nlPh)} *" autocomplete="email" maxlength="200">
+          <div class="nl-opt"><span>${esc(t().nlOpt)}</span>
+            <label class="sr" for="nlAd">${esc(t().nlAd)}</label><input id="nlAd" placeholder="${esc(t().nlAd)}" autocomplete="name" maxlength="120">
+            <div class="nl-tel"><b>0</b><label class="sr" for="nlTel">${esc(t().nlTel)}</label><input id="nlTel" type="tel" inputmode="numeric" placeholder="${esc(t().nlTel)} · 5xx xxx xx xx" autocomplete="tel-national" maxlength="14" oninput="hatchTel(this)"></div>
+            <div class="nl-ilgi" role="group" aria-label="${esc(t().nlIlgi)}"><small>${esc(t().nlIlgi)}</small>${NL_ILGI.map(([v,en])=>`<button type="button" class="nl-chip" data-v="${esc(v)}" aria-pressed="false" onclick="this.classList.toggle('on'); this.setAttribute('aria-pressed',this.classList.contains('on'))">${esc(lang==="tr"?v:en)}</button>`).join("")}</div>
+          </div>
+          <label class="ck"><input type="checkbox" id="nlIzin" required><span>${t().nlIzin.replace("{kvkk}",`<a href="kvkk.html${qs()}" target="_blank">${esc(t().kvkkLink)}</a>`)}</span></label>
+          <label class="ck" id="nlTelIzinW" hidden><input type="checkbox" id="nlTelIzin"><span>${esc(t().nlTelIzin)}</span></label>
+          <button class="btn btn-blue">${esc(t().nlBtn)} <span class="arr">${ARR}</span></button></form>
+        <div class="nl-ok" id="nlOk">${esc(t().nlOk)}</div><p class="fine">${esc(t().nlFine)}</p>`;
   const ayar = k => (lang==="en" && SET[k+"_en"]) || SET[k] || "";
   const SND_OFF = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>`;
   const SND_ON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>`;
@@ -104,8 +116,9 @@
     const n=t().nav, ids=["gosterimler","program","makers","visit"];
     const home = !document.body.dataset.page || document.body.dataset.page==="home";
     const hu = home ? "" : huBand();   // ana sayfada kırmızı bant banner'ın altında (#huStrip)
-    const band = DEMO ? t().proto : hu ? hu : (ayar("duyuru") ? esc(ayar("duyuru")) : (PREVIEW ? (lang==="tr" ? "<b>Önizleme.</b> Site henüz yayında değil; program Flow'dan canlı geliyor." : "<b>Preview.</b> Not public yet; the program is live from Flow.") : ""));
-    $("#proto").innerHTML = band; $("#proto").style.display = band ? "" : "none"; $("#proto").classList.toggle("hu-band", !!hu && !DEMO);
+    const cc = home || document.body.dataset.page==="cc" ? "" : ccBand();
+    const band = DEMO ? t().proto : hu ? hu : cc ? cc : (ayar("duyuru") ? esc(ayar("duyuru")) : (PREVIEW ? (lang==="tr" ? "<b>Önizleme.</b> Site henüz yayında değil; program Flow'dan canlı geliyor." : "<b>Preview.</b> Not public yet; the program is live from Flow.") : ""));
+    $("#proto").innerHTML = band; $("#proto").style.display = band ? "" : "none"; $("#proto").classList.toggle("hu-band", !!hu && !DEMO); $("#proto").classList.toggle("cc-band", !hu && !!cc && !DEMO);
     $("#nav").innerHTML = n.map((x,i)=> i===0
         ? `<div class="nav-dd"><a class="nav-top" href="index.html${qs()}#gosterimler" aria-haspopup="true">${esc(x)}</a>
             <div class="dd">${t().navArt.map(([a,b,h])=>`<a href="index.html${qs()}#${h}"><b>${esc(a)}</b><small>${esc(b)}</small></a>`).join("")}</div></div>`
@@ -163,12 +176,7 @@
     </div>`;
     }
     heroVideo();
-    if($("#huStrip")){ const tr=lang==="tr", n=new Date(), acik=n<new Date("2026-12-02T00:00:00+03:00"), goster=n<new Date("2026-12-04T00:00:00+03:00");
-      $("#huStrip").hidden=!goster;
-      $("#huStrip").innerHTML = goster ? `<a class="hu-strip-a" href="hatch-up.html${qs()}"><div class="wrap">
-        <span class="hu-s-eye mono">HATCH Up · ${tr?"20 Aralık":"20 Dec"}</span>
-        <span class="hu-s-t"><b>${acik?(tr?"HATCH Up Başvuru Formu":"HATCH Up open call"):(tr?"Başvurular kapandı":"Applications closed")}</b> ${acik?(tr?"Immersive Pop-Up için üretici başvuruları açık · Son başvuru 1 Aralık":"Maker applications open for the Immersive Pop-Up · Deadline 1 Dec"):(tr?"Sonuçlar 3 Aralık'ta açıklanıyor":"Results on 3 Dec")}</span>
-        <span class="hu-s-btn">${acik?(tr?"Başvur":"Apply"):(tr?"Detaylar":"Details")} <span class="arr">${ARR}</span></span></div></a>` : ""; }
+    if($("#huStrip")){ const g=new Date()<CC_BANT_SON; $("#huStrip").hidden=!g; $("#huStrip").innerHTML = g ? ccStrip() : ""; }
     const tk=["Deneyimler","Local Makers","Buluşmalar",...["culture","wellness","nocturne"].map(p=>t().pillars[p][0])]; const tkH=tk.map(x=>`<span>${x}</span>`).join("");
     $("#ticker").innerHTML = `<div class="ticker-t" aria-hidden="true">${tkH+tkH+tkH+tkH}</div>`;
     $("#showsW").innerHTML = GL.length ? renderArt() : renderShows();
@@ -194,17 +202,7 @@
         <dt>${esc(t().contact)}</dt><dd><a href="mailto:${esc(SET.eposta||"hello@studiohatch.tv")}">${esc(SET.eposta||"hello@studiohatch.tv")}</a><br><a href="https://instagram.com/${esc(SET.instagram||"studiohatchtv")}" target="_blank" rel="noopener">@${esc(SET.instagram||"studiohatchtv")}</a></dd></dl>
         <div class="vz-acts" style="margin-top:26px"><a class="btn btn-ink" href="ziyaret.html${qs()}">${lang==="tr"?"Ziyaret rehberi":"Visitor guide"} <span class="arr">${ARR}</span></a><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${esc(t().map)} ↗</a></div></div>
       <div class="card rv" style="background:var(--blue-soft)"><h2 class="h2">${esc(t().nlH)}</h2><p class="sub" style="color:var(--ink)">${esc(t().nlP)}</p>
-        <form class="nl-form nl2" onsubmit="event.preventDefault(); hatchNl(this)">
-          <label class="sr" for="nlMail">${esc(t().nlPh)}</label><input id="nlMail" type="email" required placeholder="${esc(t().nlPh)} *" autocomplete="email" maxlength="200">
-          <div class="nl-opt"><span>${esc(t().nlOpt)}</span>
-            <label class="sr" for="nlAd">${esc(t().nlAd)}</label><input id="nlAd" placeholder="${esc(t().nlAd)}" autocomplete="name" maxlength="120">
-            <div class="nl-tel"><b>0</b><label class="sr" for="nlTel">${esc(t().nlTel)}</label><input id="nlTel" type="tel" inputmode="numeric" placeholder="${esc(t().nlTel)} · 5xx xxx xx xx" autocomplete="tel-national" maxlength="14" oninput="hatchTel(this)"></div>
-            <div class="nl-ilgi" role="group" aria-label="${esc(t().nlIlgi)}"><small>${esc(t().nlIlgi)}</small>${NL_ILGI.map(([v,en])=>`<button type="button" class="nl-chip" data-v="${esc(v)}" aria-pressed="false" onclick="this.classList.toggle('on'); this.setAttribute('aria-pressed',this.classList.contains('on'))">${esc(lang==="tr"?v:en)}</button>`).join("")}</div>
-          </div>
-          <label class="ck"><input type="checkbox" id="nlIzin" required><span>${t().nlIzin.replace("{kvkk}",`<a href="kvkk.html${qs()}" target="_blank">${esc(t().kvkkLink)}</a>`)}</span></label>
-          <label class="ck" id="nlTelIzinW" hidden><input type="checkbox" id="nlTelIzin"><span>${esc(t().nlTelIzin)}</span></label>
-          <button class="btn btn-blue">${esc(t().nlBtn)} <span class="arr">${ARR}</span></button></form>
-        <div class="nl-ok" id="nlOk">${esc(t().nlOk)}</div><p class="fine">${esc(t().nlFine)}</p></div>`;
+        ${nlFormHtml()}</div>`;
   }
   function showCard(g){
     const now=onNow(g);
@@ -608,7 +606,88 @@
 
     ${faq.length?`<section class="sec" id="sss" style="padding-top:0"><div class="wrap hu-faq"><div><h2 class="h2">${esc(v.sH)}</h2></div><div class="faqs">${faqHtml(faq)}</div></div></section>`:""}`;
   }
-  function render(){ shell(); const pg=document.body.dataset.page; if(pg==="event") eventPage(); else if(pg==="show") showPage(); else if(pg==="kvkk") kvkkPage(); else if(pg==="hatchup") window.hatchupPage(); else if(pg==="katil") window.katilPage(); else if(pg==="visit") visitPage(); else home(); reveal(); stories(); }
+
+  /* ---------- CULTURAL CODES OF TÜRKİYE (cultural-codes.html) — ilk gösterim 8 Ocak 2027 ---------- */
+  const CC_ILK = new Date("2027-01-08T00:00:00+03:00"), CC_BANT_SON = new Date("2027-02-01T00:00:00+03:00");
+  const CC_A = "assets/cultural-codes/";
+  const CC_GAL = ["kemer-mavi.jpg","poster.jpg","kemer-kizil.jpg","kare-1.jpg","kemer-altin.jpg","kare-2.jpg","kare-3.jpg"];
+  const CC = {
+    tr:{ title:"Immersive dijital sergi", eye:"Immersive dijital sergi · Çok yakında", eyeOn:"Immersive dijital sergi · Şimdi gösterimde",
+      lead:"Bozkırdan imparatorluğa, 2500 yıllık görsel kültür. Çinilerin, desenlerin ve kemerlerin sakladığı kodlar ışık, ses ve hareketle studio HATCH'in immersive odasında yeniden canlanıyor.",
+      ilk:"İlk gösterim", tarih:"8 Ocak 2027", gun:"gün kaldı", cta1:"İlk sen haberdar ol", cta2:"Teaser'ı izle",
+      aboutK:"Sergi", aboutH:"Anadolu'nun görsel hafızası, dijital bir anlatıda.",
+      about:["Cultural Codes of Türkiye, Anadolu'nun yüzyıllar boyunca biriktirdiği görsel dili bugünün teknolojisiyle yeniden okuyan immersive bir dijital sergi.",
+             "Çini motiflerinden geometrik yıldız desenlerine, taç kapılardan minyatür figürlerine uzanan bir yolculuk; görüntüler duvarlardan zemine akarken odanın dört bir yanını sarıyor.",
+             "Sergi, Hakan Yılmaz Studio imzası taşıyor."],
+      facts:[["Tür","Immersive dijital sergi"],["Üretim","Hakan Yılmaz Studio"],["İlk gösterim","8 Ocak 2027"],["Yer","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Bilet","Satış yakında açılıyor. Bültene kaydol, ilk sen duy."]],
+      teaserH:"Bir dakikalık ön bakış", teaserP:"Sesi açmak için hoparlör simgesine dokun.", vGenis:"Cultural Codes of Türkiye teaser (yatay)", vDikey:"Cultural Codes of Türkiye teaser (dikey)",
+      galK:"Görseller", galH:"Kodlar, kemerler, renkler", galOpen:"Görseli büyüt",
+      nlK:"Haber al", nlH:"Biletler açıldığında ilk sen duy.", nlP:"Cultural Codes of Türkiye'nin bilet satışı ve özel seansları bültende ilk duyurulur.",
+      back:"Immersive Gösterimler", band:"Çok yakında · İlk gösterim 8 Ocak 2027", bandOn:"Şimdi gösterimde", bandBtn:"Keşfet" },
+    en:{ title:"Immersive digital exhibition", eye:"Immersive digital exhibition · Coming soon", eyeOn:"Immersive digital exhibition · Now showing",
+      lead:"From the steppe to an empire: 2,500 years of visual culture. The codes hidden in tiles, patterns and arches come alive with light, sound and motion in studio HATCH's immersive room.",
+      ilk:"Opens", tarih:"8 January 2027", gun:"days to go", cta1:"Be the first to know", cta2:"Watch the teaser",
+      aboutK:"Exhibition", aboutH:"Anatolia's visual memory, told digitally.",
+      about:["Cultural Codes of Türkiye is an immersive digital exhibition that rereads the visual language Anatolia has built up over centuries through today's technology.",
+             "A journey from tile motifs to geometric star patterns, from monumental portals to miniature figures, with images flowing from the walls to the floor all around you.",
+             "The exhibition is created by Hakan Yılmaz Studio."],
+      facts:[["Type","Immersive digital exhibition"],["Created by","Hakan Yılmaz Studio"],["Opens","8 January 2027"],["Venue","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Tickets","On sale soon. Join the newsletter to hear first."]],
+      teaserH:"A one-minute preview", teaserP:"Tap the speaker icon to turn the sound on.", vGenis:"Cultural Codes of Türkiye teaser (landscape)", vDikey:"Cultural Codes of Türkiye teaser (vertical)",
+      galK:"Images", galH:"Codes, arches, colours", galOpen:"Open image",
+      nlK:"Stay posted", nlH:"Hear first when tickets go on sale.", nlP:"Ticket sales and special sessions for Cultural Codes of Türkiye are announced in the newsletter first.",
+      back:"Immersive Shows", band:"Coming soon · Opens 8 January 2027", bandOn:"Now showing", bandBtn:"Explore" } };
+  const ccC = () => CC[lang]||CC.tr;
+  const ccAcik = () => new Date() >= CC_ILK;
+  // ana sayfa banner'ı (hero'nun altında) ve diğer sayfalardaki üst bant
+  const ccStrip = () => { const c=ccC(), on=ccAcik(); return `<a class="cc-strip" href="cultural-codes.html${qs()}"><img class="cc-s-img" src="${CC_A}hero-loop.jpg" alt="" loading="lazy"><div class="wrap">
+      <span class="cc-s-eye mono">${esc(on?c.bandOn:(lang==="tr"?"Çok yakında":"Coming soon"))}</span>
+      <span class="cc-s-t"><small class="mono">${esc(c.title)}</small><b lang="en">Cultural <i>Codes of Türkiye</i></b><em>${esc(on?c.bandOn:(lang==="tr"?"İlk gösterim 8 Ocak 2027":"Opens 8 January 2027"))} · studio HATCH</em></span>
+      <span class="cc-s-btn">${esc(c.bandBtn)} <span class="arr">${ARR}</span></span></div></a>`; };
+  const ccBand = () => new Date() < CC_BANT_SON ? `<a href="cultural-codes.html${qs()}"><b>Cultural Codes of Türkiye</b> · ${esc(ccAcik()?ccC().bandOn:ccC().band)} <span aria-hidden="true">→</span></a>` : "";
+  function ccPage(){
+    const c=ccC(), A=CC_A, on=ccAcik(), gun=Math.ceil((CC_ILK-new Date())/864e5);
+    document.title = `Cultural Codes of Türkiye · ${c.title} · studio HATCH`;
+    LB = CC_GAL.map(f=>A+f);
+    const vid=(f,wide,label)=>`<div class="story${wide?" wide":""}" data-story><video src="${A}${f}.mp4" poster="${A}${f}.jpg" muted loop playsinline preload="metadata" aria-label="${esc(label)}"></video>
+        <div class="st-bar"><i></i></div><span class="st-tag mono">Teaser</span>
+        <button class="st-play" type="button" aria-label="${lang==="tr"?"Oynat":"Play"}"><svg width="30" height="30" viewBox="0 0 10 10"><path d="M2.5 1.2l6.2 3.8-6.2 3.8z" fill="currentColor"/></svg></button>
+        <button class="st-snd" type="button" aria-label="${lang==="tr"?"Sesi aç":"Unmute"}" data-off="1">${SND_OFF}</button></div>`;
+    $("#cc").innerHTML = `
+    <section class="cc-hero"><div class="cc-bg"><img src="${A}hero-loop.jpg" alt="" fetchpriority="high"></div>
+      <div class="wrap"><div class="cc-hero-t rv">
+        <a class="cc-back mono" href="index.html${qs()}#gosterimler">← ${esc(c.back)}</a>
+        <span class="cc-eye mono"><i></i>${esc(on?c.eyeOn:c.eye)}</span>
+        <h1 lang="en"><b>Cultural</b><span>Codes of Türkiye</span></h1>
+        <p class="lead">${esc(c.lead)}</p>
+        <div class="cc-date"><div><small class="mono">${esc(c.ilk)}</small><b>${esc(c.tarih)}</b></div>${gun>0?`<div class="cc-cd"><b>${gun}</b><small>${esc(c.gun)}</small></div>`:""}</div>
+        <div class="hero-cta"><a class="btn btn-white" href="#haber">${esc(c.cta1)} <span class="arr">${ARR}</span></a><a class="btn cc-ghost" href="#teaser">▶ ${esc(c.cta2)}</a></div>
+      </div></div></section>
+    <section class="sec cc-about"><div class="wrap cc-about-g">
+      <div class="rv"><span class="cc-k mono">01 / ${esc(c.aboutK)}</span><h2 class="h2">${esc(c.aboutH)}</h2>${c.about.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
+      <dl class="cc-facts rv">${c.facts.map(([k,v])=>`<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    </div></section>
+    <section class="sec cc-teaser" id="teaser"><div class="wrap">
+      <div class="rv"><span class="cc-k mono">02 / Teaser</span><h2 class="h2">${esc(c.teaserH)}</h2><p class="sub">${esc(c.teaserP)}</p></div>
+      <div class="cc-vids">${vid("teaser-genis",true,c.vGenis)}${vid("teaser-dikey",false,c.vDikey)}</div>
+    </div></section>
+    <section class="sec cc-gal"><div class="wrap">
+      <div class="rv"><span class="cc-k mono">03 / ${esc(c.galK)}</span><h2 class="h2">${esc(c.galH)}</h2></div>
+      <div class="cc-strip-g">${CC_GAL.map((f,i)=>`<button type="button" class="cc-g" onclick="hatchLb(${i})" aria-label="${esc(c.galOpen)} ${i+1}/${CC_GAL.length}"><img src="${A}${f}" alt="" loading="lazy"></button>`).join("")}</div>
+    </div></section>
+    <section class="sec cc-nl" id="haber"><div class="wrap cc-nl-g">
+      <div class="rv"><span class="cc-k mono">04 / ${esc(c.nlK)}</span><h2 class="h2">${esc(c.nlH)}</h2><p class="sub">${esc(c.nlP)}</p><img class="cc-cini" src="${A}cini.png" alt="" loading="lazy"></div>
+      <div class="card rv">${nlFormHtml()}</div>
+    </div></section>`;
+    // arka plan videosu: yalnız masaüstü; telefonda, veri tasarrufunda ve "hareketi azalt"ta görsel kalır
+    const bg=$(".cc-bg");
+    if(bg && matchMedia("(min-width:981px)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)){
+      const v=document.createElement("video"); v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true; v.preload="auto";
+      v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("aria-hidden","true"); v.tabIndex=-1; v.src=A+"hero-loop.mp4";
+      v.addEventListener("playing",()=>bg.classList.add("vid-on"),{once:true}); v.addEventListener("error",()=>v.remove(),{once:true});
+      bg.appendChild(v); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
+    }
+  }
+  function render(){ shell(); const pg=document.body.dataset.page; if(pg==="event") eventPage(); else if(pg==="show") showPage(); else if(pg==="kvkk") kvkkPage(); else if(pg==="hatchup") window.hatchupPage(); else if(pg==="katil") window.katilPage(); else if(pg==="visit") visitPage(); else if(pg==="cc") ccPage(); else home(); reveal(); stories(); }
   window.addEventListener("scroll", ()=>$(".hd").classList.toggle("scrolled", scrollY>8), { passive:true });
   window.hatchMenu = () => $("#nav").classList.toggle("open");
   document.addEventListener("click", ev=>{ if(ev.target.closest("#nav a")) $("#nav").classList.remove("open"); });
