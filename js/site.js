@@ -620,6 +620,10 @@
              "Çini motiflerinden geometrik yıldız desenlerine, taç kapılardan minyatür figürlerine uzanan bir yolculuk; görüntüler duvarlardan zemine akarken odanın dört bir yanını sarıyor.",
              "Sergi, Hakan Yılmaz Studio imzası taşıyor."],
       facts:[["Tür","Immersive dijital sergi"],["Üretim","Hakan Yılmaz Studio"],["İlk gösterim","8 Ocak 2027"],["Yer","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Bilet","Satış yakında açılıyor. Bültene kaydol, ilk sen duy."]],
+      artK:"Sanatçı", artName:"Hakan Yılmaz", artRole:"Sanat tarihçisi · Çağdaş medya sanatçısı",
+      art:["Hakan Yılmaz, İstanbul'da çalışan bir sanat tarihçisi ve çağdaş medya sanatçısı. Mimar Sinan Güzel Sanatlar Üniversitesi Sanat Tarihi bölümünden mezun olan Yılmaz; çini, ebru, minyatür, tezhip ve hat gibi geleneksel Türk sanatlarını yapay zekâ dahil güncel dijital araçlarla yeniden yorumluyor.",
+           "Selçuklu geometrisi, Osmanlı minyatürü ve tezhibi en çok beslendiği kaynaklar arasında. 14. yüzyıl çini motiflerinden yola çıkan “Gate of Eternity” serisi New York'taki Metropolitan Museum'a kadar uzandı; işleri İBB Dijital Deneyim Merkezi'ndeki “Gelenekten Geleceğe” sergisinde de yer aldı."],
+      artQ:"Kendi kültüründe kök salmayan bir sanatçı, başka hiçbir kültürde kök salamaz.",
       teaserH:"Bir dakikalık ön bakış", teaserP:"Sesi açmak için hoparlör simgesine dokun.", vGenis:"Cultural Codes of Türkiye teaser (yatay)", vDikey:"Cultural Codes of Türkiye teaser (dikey)",
       galK:"Görseller", galH:"Kodlar, kemerler, renkler", galOpen:"Görseli büyüt",
       nlK:"Haber al", nlH:"Biletler açıldığında ilk sen duy.", nlP:"Cultural Codes of Türkiye'nin bilet satışı ve özel seansları bültende ilk duyurulur.",
@@ -632,6 +636,10 @@
              "A journey from tile motifs to geometric star patterns, from monumental portals to miniature figures, with images flowing from the walls to the floor all around you.",
              "The exhibition is created by Hakan Yılmaz Studio."],
       facts:[["Type","Immersive digital exhibition"],["Created by","Hakan Yılmaz Studio"],["Opens","8 January 2027"],["Venue","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Tickets","On sale soon. Join the newsletter to hear first."]],
+      artK:"Artist", artName:"Hakan Yılmaz", artRole:"Art historian · Contemporary media artist",
+      art:["Hakan Yılmaz is an art historian and contemporary media artist based in Istanbul. A graduate of the Art History department at Mimar Sinan Fine Arts University, he reinterprets traditional Turkish arts such as tile, marbling, miniature, illumination and calligraphy through today's digital tools, including artificial intelligence.",
+           "Seljuk geometry, Ottoman miniatures and illumination are among his main sources of inspiration. His “Gate of Eternity” series, built on 14th-century tile motifs, made its way to the Metropolitan Museum in New York, and his work was featured in the “From Tradition to the Future” exhibition at the IBB Digital Experience Center."],
+      artQ:"An artist who is not rooted in their own culture cannot take root in any other culture.",
       teaserH:"A one-minute preview", teaserP:"Tap the speaker icon to turn the sound on.", vGenis:"Cultural Codes of Türkiye teaser (landscape)", vDikey:"Cultural Codes of Türkiye teaser (vertical)",
       galK:"Images", galH:"Codes, arches, colours", galOpen:"Open image",
       nlK:"Stay posted", nlH:"Hear first when tickets go on sale.", nlP:"Ticket sales and special sessions for Cultural Codes of Türkiye are announced in the newsletter first.",
@@ -666,16 +674,24 @@
       <div class="rv"><span class="cc-k mono">01 / ${esc(c.aboutK)}</span><h2 class="h2">${esc(c.aboutH)}</h2>${c.about.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
       <dl class="cc-facts rv">${c.facts.map(([k,v])=>`<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     </div></section>
+    <section class="sec cc-artist"><div class="wrap cc-art-g">
+      <figure class="cc-art-p rv"><img src="${A}hakan-yilmaz.jpg" alt="${esc(c.artName)}" loading="lazy" width="276" height="276"></figure>
+      <div class="rv"><span class="cc-k mono">02 / ${esc(c.artK)}</span><h2 class="h2">${esc(c.artName)}</h2><p class="cc-art-r mono">${esc(c.artRole)}</p>
+        ${c.art.map(x=>`<p>${esc(x)}</p>`).join("")}
+        <blockquote class="cc-q">“${esc(c.artQ)}”</blockquote>
+        <div class="cc-art-l"><a class="btn cc-ghost" href="https://instagram.com/hakanyilmaz.io" target="_blank" rel="noopener">Instagram ↗</a><a class="btn cc-ghost" href="https://www.behance.net/hakanyilmaz" target="_blank" rel="noopener">Behance ↗</a></div>
+      </div>
+    </div></section>
     <section class="sec cc-teaser" id="teaser"><div class="wrap">
-      <div class="rv"><span class="cc-k mono">02 / Teaser</span><h2 class="h2">${esc(c.teaserH)}</h2><p class="sub">${esc(c.teaserP)}</p></div>
+      <div class="rv"><span class="cc-k mono">03 / Teaser</span><h2 class="h2">${esc(c.teaserH)}</h2><p class="sub">${esc(c.teaserP)}</p></div>
       <div class="cc-vids">${vid("teaser-genis",true,c.vGenis)}</div>
     </div></section>
     <section class="sec cc-gal"><div class="wrap">
-      <div class="rv"><span class="cc-k mono">03 / ${esc(c.galK)}</span><h2 class="h2">${esc(c.galH)}</h2></div>
+      <div class="rv"><span class="cc-k mono">04 / ${esc(c.galK)}</span><h2 class="h2">${esc(c.galH)}</h2></div>
       <div class="cc-strip-g">${CC_GAL.map((f,i)=>`<button type="button" class="cc-g" onclick="hatchLb(${i})" aria-label="${esc(c.galOpen)} ${i+1}/${CC_GAL.length}"><img src="${A}${f}" alt="" loading="lazy"></button>`).join("")}</div>
     </div></section>
     <section class="sec cc-nl" id="haber"><div class="wrap cc-nl-g">
-      <div class="rv"><span class="cc-k mono">04 / ${esc(c.nlK)}</span><h2 class="h2">${esc(c.nlH)}</h2><p class="sub">${esc(c.nlP)}</p><img class="cc-cini" src="${A}cini.png" alt="" loading="lazy"></div>
+      <div class="rv"><span class="cc-k mono">05 / ${esc(c.nlK)}</span><h2 class="h2">${esc(c.nlH)}</h2><p class="sub">${esc(c.nlP)}</p><img class="cc-cini" src="${A}cini.png" alt="" loading="lazy"></div>
       <div class="card rv">${nlFormHtml()}</div>
     </div></section>`;
     // arka plan videosu: yalnız masaüstü; telefonda, veri tasarrufunda ve "hareketi azalt"ta görsel kalır
