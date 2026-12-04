@@ -39,7 +39,7 @@
   const ALLSH = (window.HATCH_SHOWS||[]).map(g=>({ ...g, date:g.start||"2000-01-01", end:g.end||FOREVER, show:true })).filter(g=>g.end>=today());
   const SH = ALLSH.filter(g=>g.cat!=="galeri");   // biletli immersive gösterimler
   const GL = ALLSH.filter(g=>g.cat==="galeri");   // Dijital Galeri: ücretsiz eserler
-  const shUrl = g => `gosterim.html${qs({id:g.id})}`;
+  const shUrl = g => /^cultural codes/i.test((g.title&&g.title.tr)||"") ? `cultural-codes.html${qs()}` : `gosterim.html${qs({id:g.id})}`;   // kendi özel sayfası olan gösterim
   const onNow = g => g.date<=today();
   const until = k => lang==="tr" ? fmt(k,{day:"numeric",month:"long"})+" "+t().until : t().until+" "+fmt(k,{day:"numeric",month:"long"});
   const shWhen = g => onNow(g) ? (g.end===FOREVER ? t().openEnded : until(g.end)) : `${t().opens} · ${fmt(g.date,{day:"numeric",month:"long",...(g.date.slice(0,4)!==today().slice(0,4)?{year:"numeric"}:{})})}`;
@@ -176,7 +176,7 @@
     </div>`;
     }
     heroVideo();
-    if($("#huStrip")){ const g=new Date()<CC_BANT_SON; $("#huStrip").hidden=!g; $("#huStrip").innerHTML = g ? ccStrip() : ""; }
+    if($("#huStrip")){ const g=new Date()<CC_BANT_SON; $("#huStrip").hidden=!g; $("#huStrip").innerHTML = g ? ccStrip() : ""; document.body.classList.toggle("cc-on", g); }
     const tk=["Deneyimler","Local Makers","Buluşmalar",...["culture","wellness","nocturne"].map(p=>t().pillars[p][0])]; const tkH=tk.map(x=>`<span>${x}</span>`).join("");
     $("#ticker").innerHTML = `<div class="ticker-t" aria-hidden="true">${tkH+tkH+tkH+tkH}</div>`;
     $("#showsW").innerHTML = GL.length ? renderArt() : renderShows();
@@ -641,7 +641,7 @@
   // ana sayfa banner'ı (hero'nun altında) ve diğer sayfalardaki üst bant
   const ccStrip = () => { const c=ccC(), on=ccAcik(); return `<a class="cc-strip" href="cultural-codes.html${qs()}"><img class="cc-s-img" src="${CC_A}hero-loop.jpg" alt="" loading="lazy"><div class="wrap">
       <span class="cc-s-eye mono">${esc(on?c.bandOn:(lang==="tr"?"Çok yakında":"Coming soon"))}</span>
-      <span class="cc-s-t"><small class="mono">${esc(c.title)}</small><b lang="en">Cultural <i>Codes of Türkiye</i></b><em>${esc(on?c.bandOn:(lang==="tr"?"İlk gösterim 8 Ocak 2027":"Opens 8 January 2027"))} · studio HATCH</em></span>
+      <span class="cc-s-t"><small class="mono">${esc(c.title)}</small><b lang="en">Cultural <i>Codes of Türkiye</i></b><em>${esc(on?c.bandOn:(lang==="tr"?"İlk gösterim 8 Ocak 2027":"Opens 8 January 2027"))}<span class="cc-s-hq"> · studio HATCH</span></em></span>
       <span class="cc-s-btn">${esc(c.bandBtn)} <span class="arr">${ARR}</span></span></div></a>`; };
   const ccBand = () => new Date() < CC_BANT_SON ? `<a href="cultural-codes.html${qs()}"><b>Cultural Codes of Türkiye</b> · ${esc(ccAcik()?ccC().bandOn:ccC().band)} <span aria-hidden="true">→</span></a>` : "";
   function ccPage(){
@@ -668,7 +668,7 @@
     </div></section>
     <section class="sec cc-teaser" id="teaser"><div class="wrap">
       <div class="rv"><span class="cc-k mono">02 / Teaser</span><h2 class="h2">${esc(c.teaserH)}</h2><p class="sub">${esc(c.teaserP)}</p></div>
-      <div class="cc-vids">${vid("teaser-genis",true,c.vGenis)}${vid("teaser-dikey",false,c.vDikey)}</div>
+      <div class="cc-vids">${vid("teaser-genis",true,c.vGenis)}</div>
     </div></section>
     <section class="sec cc-gal"><div class="wrap">
       <div class="rv"><span class="cc-k mono">03 / ${esc(c.galK)}</span><h2 class="h2">${esc(c.galH)}</h2></div>

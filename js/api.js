@@ -11,8 +11,8 @@
   const safeUrl = u => /^https:\/\//i.test(u||"") ? u : "";
   const gorsel = u => { u=String(u||""); return u.startsWith(URL_+"/storage/v1/object/public/site-gorselleri/") || /^assets\/[\w\/-]+\.(jpg|jpeg|png|webp)$/.test(u) ? u : ""; };
   // video: Flow'dan yüklenen (Supabase deposu) ya da sitenin kendi klasöründeki (assets/video/…) dosya
-  const medya = u => { u=String(u||""); return /^assets\/video\/[\w-]+\.(mp4|webm)$/.test(u) ? u : (/^[\w\/.-]+$/.test(u.slice((URL_+"/storage/v1/object/public/site-gorselleri/").length)) ? gorsel(u) : ""); };
-  const kapak = u => /^assets\/video\//.test(u) ? u.replace(/\.\w+$/, ".jpg") : "";
+  const medya = u => { u=String(u||""); return /^assets\/(video|cultural-codes)\/[\w-]+\.(mp4|webm)$/.test(u) ? u : (/^[\w\/.-]+$/.test(u.slice((URL_+"/storage/v1/object/public/site-gorselleri/").length)) ? gorsel(u) : ""); };
+  const kapak = u => /^assets\/(video|cultural-codes)\//.test(u) ? u.replace(/\.\w+$/, ".jpg") : "";
   window.HATCH_DEMO_MODE = new URLSearchParams(location.search).has("demo");
   function map(r){
     const times = (r.seanslar && r.seanslar.length) ? r.seanslar : (r.baslangic_saat ? [hm(r.baslangic_saat)] : []);

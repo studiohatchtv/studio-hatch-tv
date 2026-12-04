@@ -806,20 +806,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cc-strip{display:block;position:relative;overflow:hidden;color:#fff;background:var(--cc-deep);isolation:isolate}
 .cc-s-img{position:absolute;right:0;top:0;height:100%;width:56%;object-fit:cover;object-position:center 35%;z-index:-2}
 .cc-strip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--cc-deep) 40%,rgba(11,16,63,.75) 62%,rgba(11,16,63,.05) 100%)}
-.cc-strip .wrap{display:flex;align-items:center;gap:26px;padding-top:30px;padding-bottom:30px}
+.cc-strip .wrap{display:flex;align-items:center;gap:26px;padding-top:18px;padding-bottom:18px}
 .cc-s-eye{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border:1px solid rgba(255,255,255,.5);border-radius:4px;white-space:nowrap;background:rgba(255,255,255,.06)}
-.cc-s-t{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cc-s-t{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
 .cc-s-t small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.cc-s-t b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(26px,3.2vw,42px);line-height:1;letter-spacing:-.02em}
+.cc-s-t b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(22px,2.4vw,32px);line-height:1;letter-spacing:-.02em}
 .cc-s-t b i{font-style:normal;font-weight:300;letter-spacing:0}
-.cc-s-t em{font-style:normal;font-size:15px;opacity:.85}
+.cc-s-t em{font-style:normal;font-size:14px;opacity:.85}
 .cc-s-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--cc);font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;white-space:nowrap;transition:transform .15s}
 .cc-strip:hover .cc-s-btn{transform:translateX(3px)}
 @media (max-width:760px){
   .cc-s-img{width:100%;opacity:.45}
   .cc-strip::before{background:linear-gradient(0deg,var(--cc-deep) 10%,rgba(11,16,63,.55))}
-  .cc-strip .wrap{flex-wrap:wrap;gap:12px 14px;padding-top:24px;padding-bottom:24px}
-  .cc-s-t{flex-basis:100%;order:2}.cc-s-btn{order:3;padding:10px 18px;font-size:14px}
+  .cc-strip .wrap{gap:14px;padding-top:18px;padding-bottom:18px}
+  .cc-s-eye{display:none}
+  .cc-s-t b{font-size:20px}.cc-s-t em{font-size:13px}.cc-s-hq{display:none}
+  .cc-s-btn{padding:10px 14px;font-size:14px}
 }
 .proto.cc-band{background:var(--cc);color:#fff}
 .proto.cc-band a{color:#fff}
@@ -863,9 +865,8 @@ body[data-page="cc"] .sub{color:rgba(255,255,255,.72)}
 .cc-facts dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding-top:3px}
 .cc-facts dd{margin:0;font-size:16px}
 .cc-teaser{background:linear-gradient(180deg,var(--cc-deep),#06060A)}
-.cc-vids{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:36px}
-.cc-vids .story.wide{max-width:none;justify-self:stretch}
-.cc-vids .story:not(.wide){height:min(560px,70vh)}
+.cc-vids{margin-top:36px}
+.cc-vids .story.wide{max-width:min(1100px,100%);margin:0 auto}
 .cc-gal{background:#06060A}
 .cc-strip-g{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:12px;scrollbar-width:thin}
 .cc-g{flex:0 0 auto;height:min(520px,64vh);aspect-ratio:9/16;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#11131f;scroll-snap-align:start}
@@ -878,8 +879,6 @@ body[data-page="cc"] .sub{color:rgba(255,255,255,.72)}
 .cc-nl .card{background:#fff;color:var(--ink)}
 @media (max-width:980px){
   .cc-about-g,.cc-nl-g{grid-template-columns:1fr;gap:36px}
-  .cc-vids{grid-template-columns:1fr}
-  .cc-vids .story:not(.wide){height:auto;max-width:400px}
   .cc-cini{display:none}
 }
 @media (max-width:560px){
@@ -887,4 +886,13 @@ body[data-page="cc"] .sub{color:rgba(255,255,255,.72)}
   .cc-hero::after{background:linear-gradient(0deg,var(--cc-deep) 8%,rgba(6,6,10,.6) 60%,rgba(6,6,10,.35))}
   .cc-facts>div{grid-template-columns:1fr;gap:4px}
   .cc-date b{font-size:20px}.cc-cd b{font-size:26px}
+}
+/* banner açıkken ilk ekran: hero + banner + şerit tam ekrana sığsın (aşağı taşmasın) */
+@media (min-width:981px){
+  .art.cc-on .hero{min-height:min(calc(100svh - 146px - 104px),816px)}
+  .art.cc-on .hero .wrap{padding-top:84px;padding-bottom:60px}
+}
+@media (min-width:981px) and (max-height:820px){
+  .art.cc-on .hero h1{font-size:clamp(48px,6.6vw,100px);margin:16px 0 14px}
+  .art.cc-on .hero .wrap{padding-top:56px;padding-bottom:48px}
 }
