@@ -39,7 +39,7 @@
   const ALLSH = (window.HATCH_SHOWS||[]).map(g=>({ ...g, date:g.start||"2000-01-01", end:g.end||FOREVER, show:true })).filter(g=>g.end>=today());
   const SH = ALLSH.filter(g=>g.cat!=="galeri");   // biletli immersive gösterimler
   const GL = ALLSH.filter(g=>g.cat==="galeri");   // Dijital Galeri: ücretsiz eserler
-  const shUrl = g => /^cultural codes/i.test((g.title&&g.title.tr)||"") ? `cultural-codes.html${qs()}` : `gosterim.html${qs({id:g.id})}`;   // kendi özel sayfası olan gösterim
+  const shUrl = g => /cultural codes of t/i.test((g.title&&g.title.tr)||"") ? `cultural-codes.html${qs()}` : `gosterim.html${qs({id:g.id})}`;   // kendi özel sayfası olan gösterim
   const onNow = g => g.date<=today();
   const until = k => lang==="tr" ? fmt(k,{day:"numeric",month:"long"})+" "+t().until : t().until+" "+fmt(k,{day:"numeric",month:"long"});
   const shWhen = g => onNow(g) ? (g.end===FOREVER ? t().openEnded : until(g.end)) : `${t().opens} · ${fmt(g.date,{day:"numeric",month:"long",...(g.date.slice(0,4)!==today().slice(0,4)?{year:"numeric"}:{})})}`;
@@ -245,7 +245,7 @@
         <a class="row-link" href="${e.show?shUrl(e):evUrl(e)}" aria-label="${esc(L(e.title))}"></a>
         <div class="dt">${isRun(e)&&e.date<=(st.day||t0)?`<b style="font-size:.62em">${esc(t().everyDay)}</b><small>${endOf(e)===FOREVER?esc(t().showing):"→ "+esc(fmt(endOf(e),{day:"numeric",month:"short"}))}</small>`:`<b>${pd(e.date).getDate()}</b><small>${esc(fmt(e.date,{month:"short"}))} · ${esc(fmt(e.date,{weekday:"short"}))}</small>`}</div>
         <div>${tag(e)}<h3>${esc(L(e.title))}</h3><p>${esc(L(e.short))}</p>
-          <div class="meta"><b>${esc(e.show ? (L(e.hours) || (e.times.length?e.times.join(" · "):"")) : timeTxt(e))}</b>${e.show&&e.durationMin?`<span class="sep">·</span><span>${e.durationMin} ${esc(t().minutes)}</span>`:""}<span class="sep">·</span><span>${e.soldOut?`<b class="sold-txt">${esc(t().soldOut)}</b>`:e.ticketUrl?esc(L(e.price)):esc(t().free)}</span></div></div>
+          <div class="meta"><b>${esc(e.show ? (L(e.hours) || (e.times.length?e.times.join(" · "):"")) : timeTxt(e))}</b>${e.show&&e.durationMin?`<span class="sep">·</span><span>${e.durationMin} ${esc(t().minutes)}</span>`:""}<span class="sep">·</span><span>${e.soldOut?`<b class="sold-txt">${esc(t().soldOut)}</b>`:e.ticketUrl?esc(L(e.price)):e.show?esc(L(e.price)||t().tixSoon):esc(t().free)}</span></div></div>
         <div class="th" style="--cs:${PILLAR_COLOR[e.pillar][1]}"><img src="${esc(e.image)}" alt="" loading="lazy">${e.video?VB:""}</div>
         <span class="go">${ARR}</span></article>`).join("")
       : `<div class="empty-msg">${esc(t().nothing)}</div>`;
@@ -614,12 +614,12 @@
   const CC = {
     tr:{ title:"Immersive dijital sergi", eye:"Immersive dijital sergi · Çok yakında", eyeOn:"Immersive dijital sergi · Şimdi gösterimde",
       lead:"Bozkırdan imparatorluğa, 2500 yıllık görsel kültür. Çinilerin, desenlerin ve kemerlerin sakladığı kodlar ışık, ses ve hareketle studio HATCH'in immersive odasında yeniden canlanıyor.",
-      ilk:"İlk gösterim", tarih:"8 Ocak 2027", gun:"gün kaldı", cta1:"İlk sen haberdar ol", cta2:"Teaser'ı izle",
+      ilk:"İlk gösterim", tarih:"8 Ocak 2027", tixK:"Bilet", tixV:"Çok yakında Passo'da", gun:"gün kaldı", cta1:"İlk sen haberdar ol", cta2:"Teaser'ı izle",
       aboutK:"Sergi", aboutH:"Anadolu'nun görsel hafızası, dijital bir anlatıda.",
       about:["Cultural Codes of Türkiye, Anadolu'nun yüzyıllar boyunca biriktirdiği görsel dili bugünün teknolojisiyle yeniden okuyan immersive bir dijital sergi.",
              "Çini motiflerinden geometrik yıldız desenlerine, taç kapılardan minyatür figürlerine uzanan bir yolculuk; görüntüler duvarlardan zemine akarken odanın dört bir yanını sarıyor.",
              "Sergi, Hakan Yılmaz Studio imzası taşıyor."],
-      facts:[["Tür","Immersive dijital sergi"],["Üretim","Hakan Yılmaz Studio"],["İlk gösterim","8 Ocak 2027"],["Yer","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Bilet","Satış yakında açılıyor. Bültene kaydol, ilk sen duy."]],
+      facts:[["Tür","Immersive dijital sergi"],["Üretim","Hakan Yılmaz Studio"],["İlk gösterim","8 Ocak 2027"],["Yer","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Bilet","Biletler çok yakında Passo'da. Bültene kaydol, satış açılınca ilk sen duy."]],
       artK:"Sanatçı", artName:"Hakan Yılmaz", artRole:"Sanat tarihçisi · Çağdaş medya sanatçısı",
       art:["Hakan Yılmaz, İstanbul'da çalışan bir sanat tarihçisi ve çağdaş medya sanatçısı. Mimar Sinan Güzel Sanatlar Üniversitesi Sanat Tarihi bölümünden mezun olan Yılmaz; çini, ebru, minyatür, tezhip ve hat gibi geleneksel Türk sanatlarını yapay zekâ dahil güncel dijital araçlarla yeniden yorumluyor.",
            "Selçuklu geometrisi, Osmanlı minyatürü ve tezhibi en çok beslendiği kaynaklar arasında. 14. yüzyıl çini motiflerinden yola çıkan “Gate of Eternity” serisi New York'taki Metropolitan Museum'a kadar uzandı; işleri İBB Dijital Deneyim Merkezi'ndeki “Gelenekten Geleceğe” sergisinde de yer aldı."],
@@ -630,12 +630,12 @@
       back:"Immersive Gösterimler", band:"Çok yakında · İlk gösterim 8 Ocak 2027", bandOn:"Şimdi gösterimde", bandBtn:"Keşfet" },
     en:{ title:"Immersive digital exhibition", eye:"Immersive digital exhibition · Coming soon", eyeOn:"Immersive digital exhibition · Now showing",
       lead:"From the steppe to an empire: 2,500 years of visual culture. The codes hidden in tiles, patterns and arches come alive with light, sound and motion in studio HATCH's immersive room.",
-      ilk:"Opens", tarih:"8 January 2027", gun:"days to go", cta1:"Be the first to know", cta2:"Watch the teaser",
+      ilk:"Opens", tarih:"8 January 2027", tixK:"Tickets", tixV:"Soon on Passo", gun:"days to go", cta1:"Be the first to know", cta2:"Watch the teaser",
       aboutK:"Exhibition", aboutH:"Anatolia's visual memory, told digitally.",
       about:["Cultural Codes of Türkiye is an immersive digital exhibition that rereads the visual language Anatolia has built up over centuries through today's technology.",
              "A journey from tile motifs to geometric star patterns, from monumental portals to miniature figures, with images flowing from the walls to the floor all around you.",
              "The exhibition is created by Hakan Yılmaz Studio."],
-      facts:[["Type","Immersive digital exhibition"],["Created by","Hakan Yılmaz Studio"],["Opens","8 January 2027"],["Venue","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Tickets","On sale soon. Join the newsletter to hear first."]],
+      facts:[["Type","Immersive digital exhibition"],["Created by","Hakan Yılmaz Studio"],["Opens","8 January 2027"],["Venue","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Tickets","Tickets on Passo very soon. Join the newsletter to hear first when sales open."]],
       artK:"Artist", artName:"Hakan Yılmaz", artRole:"Art historian · Contemporary media artist",
       art:["Hakan Yılmaz is an art historian and contemporary media artist based in Istanbul. A graduate of the Art History department at Mimar Sinan Fine Arts University, he reinterprets traditional Turkish arts such as tile, marbling, miniature, illumination and calligraphy through today's digital tools, including artificial intelligence.",
            "Seljuk geometry, Ottoman miniatures and illumination are among his main sources of inspiration. His “Gate of Eternity” series, built on 14th-century tile motifs, made its way to the Metropolitan Museum in New York, and his work was featured in the “From Tradition to the Future” exhibition at the IBB Digital Experience Center."],
@@ -667,7 +667,7 @@
         <span class="cc-eye mono"><i></i>${esc(on?c.eyeOn:c.eye)}</span>
         <h1 lang="en"><b>Cultural</b><span>Codes of Türkiye</span></h1>
         <p class="lead">${esc(c.lead)}</p>
-        <div class="cc-date"><div><small class="mono">${esc(c.ilk)}</small><b>${esc(c.tarih)}</b></div>${gun>0?`<div class="cc-cd"><b>${gun}</b><small>${esc(c.gun)}</small></div>`:""}</div>
+        <div class="cc-date"><div><small class="mono">${esc(c.ilk)}</small><b>${esc(c.tarih)}</b></div>${gun>0?`<div class="cc-cd"><b>${gun}</b><small>${esc(c.gun)}</small></div>`:""}${on?"":`<div class="cc-tix"><small class="mono">${esc(c.tixK)}</small><b>${esc(c.tixV)}</b></div>`}</div>
         <div class="hero-cta"><a class="btn btn-white" href="#haber">${esc(c.cta1)} <span class="arr">${ARR}</span></a><a class="btn cc-ghost" href="#teaser">▶ ${esc(c.cta2)}</a></div>
       </div></div></section>
     <section class="sec cc-about"><div class="wrap cc-about-g">
