@@ -104,11 +104,10 @@
   }
   window.hatchLang = setLang;
 
-  // GEÇİCİ: HATCH Up · Immersive Pop-Up (20 Aralık) — başvurular 1 Aralık'ta kapanır, bant 3 Aralık sonunda kendiliğinden kalkar
+  // GEÇİCİ: HATCH UP · Yılbaşı Edition (20 Aralık) — bant etkinlik bitince (21 Aralık) kendiliğinden kalkar
   function huBand(){
-    const n=new Date(), tr=lang==="tr";
-    if(n < new Date("2026-12-02T00:00:00+03:00")) return `<a href="hatch-up.html"><b>${tr?"HATCH Up Başvuru Formu":"HATCH Up open call"}</b> · ${tr?"20 Aralık Immersive Pop-Up için üretici başvuruları açık · Son başvuru 1 Aralık":"Maker applications open for the 20 Dec Immersive Pop-Up · Deadline 1 Dec"} <span aria-hidden="true">→</span></a>`;
-    if(n < new Date("2026-12-04T00:00:00+03:00")) return `<a href="hatch-up.html"><b>HATCH Up</b> · ${tr?"Başvurular kapandı · Sonuçlar 3 Aralık'ta açıklanıyor":"Applications closed · Results on 3 Dec"} <span aria-hidden="true">→</span></a>`;
+    const tr=lang==="tr";
+    if(new Date() < new Date("2026-12-21T00:00:00+03:00")) return `<a href="hatch-up.html"><b>HATCH UP · Yılbaşı Edition</b> · ${tr?"20 Aralık Pazar 12.00–22.00 · 30'dan fazla marka, atölyeler · Giriş ücretsiz":"Sun 20 Dec, 12:00–22:00 · 30+ makers, workshops · Free entry"} <span aria-hidden="true">→</span></a>`;
     return "";
   }
   function shell(){
@@ -193,7 +192,7 @@
       <div class="dg-grid">${GAL.map((g,i)=>`<figure class="dg-f f${i} rv"><img src="assets/${g}.jpg" alt="${esc(t().gal[i])}" loading="lazy"><figcaption class="mono">${String(i+1).padStart(2,"0")} / ${esc(t().gal[i])}</figcaption></figure>`).join("")}</div></div>`;
     $("#makers").innerHTML = `<div class="makers-txt rv"><h2 class="h2">${t().makersH}</h2><p class="sub" style="color:var(--ink)">${esc(t().makersP)}</p><div><a class="btn btn-blue" href="#visit">${esc(t().makersBtn)} <span class="arr">${ARR}</span></a></div></div>
       <div class="makers-img rv"><img src="assets/magaza.jpg" alt="" loading="lazy"></div>`;
-    $("#join").innerHTML = (huBand() ? `<a class="hu-join rv" href="hatch-up.html"><span class="mono">HATCH Up · 20 Aralık</span><b>Immersive Pop-Up başvuru formu</b><small>${lang==="tr"?(new Date()<new Date("2026-12-02T00:00:00+03:00")?"Yeme-İçme · Satış · Atölye — son başvuru 1 Aralık":"Başvurular kapandı · sonuçlar 3 Aralık"):"Food · Makers · Workshops — deadline 1 Dec"}</small><span class="go">${ARR}</span></a>` : "") + `<div class="join rv"><div><h2 class="h2">${t().joinH}</h2><p class="sub" style="color:#fff;opacity:.85">${esc(t().joinP)}</p></div>
+    $("#join").innerHTML = (huBand() ? `<a class="hu-join rv" href="hatch-up.html"><span class="mono">HATCH UP · 20 Aralık · 12.00–22.00</span><b>${lang==="tr"?"Yılbaşı tasarım marketi":"Holiday design market"}</b><small>${lang==="tr"?"30'dan fazla marka, atölyeler, lezzet durakları · Giriş ücretsiz":"30+ makers, workshops, food · Free entry"}</small><span class="go">${ARR}</span></a>` : "") + `<div class="join rv"><div><h2 class="h2">${t().joinH}</h2><p class="sub" style="color:#fff;opacity:.85">${esc(t().joinP)}</p></div>
       <div class="join-opts">${t().joinOpts.map(([a,b],i)=>`<a class="join-opt" href="${JOIN_URL}?tur=${["tasarimci","atolye","etkinlik"][i]}#form"><span><small>${a}</small><b>${esc(b)}</b></span>${ARR}</a>`).join("")}</div></div>`;
     $("#visitG").innerHTML = `<div class="card rv"><h2 class="h2">${esc(t().visitH)}</h2>
         <dl class="kv"><dt>${esc(t().where)}</dt><dd>studio HATCH — High Garden AVM<br>Newline Konutları, Farabi Cd.<br>E Blok No: 12-E<br>16140 Nilüfer / Bursa</dd>

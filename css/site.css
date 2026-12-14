@@ -910,3 +910,56 @@ body[data-page="cc"] .sub{color:rgba(255,255,255,.72)}
 .cc-tix b{font-size:18px}
 @media (max-width:560px){.cc-date{flex-wrap:wrap}.cc-tix{flex-basis:100%;border-left:0;border-top:1px solid rgba(255,255,255,.2)}}
 .meta b:empty,.meta b:empty + .sep{display:none}
+
+/* HATCH UP · vol-01 Yılbaşı Edition etkinlik sayfası (afiş renkleri) */
+:root{--hx-r:#EB3C2A;--hx-b:#332BD8;--hx-l:#CFF754}
+.hx-hero{background:var(--hx-r);color:#fff;padding:36px 0 64px}
+.hx-top{display:flex;justify-content:space-between;font-size:14px;color:var(--hx-b);font-weight:600;letter-spacing:.02em;max-width:1100px;margin:0 auto 10px}
+.hx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hx-poster{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto;border-radius:6px}
+.hx-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:1100px;margin:28px auto 0;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.35)}
+.hx-facts div{background:#D2301F;padding:18px 22px}
+.hx-facts dt{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.hx-facts dd{margin:6px 0 0;font-family:var(--f-display);font-size:clamp(18px,2.2vw,24px);font-weight:600}
+.hx-cta{display:flex;flex-wrap:wrap;gap:12px;max-width:1100px;margin:26px auto 0}
+.hx-btn-w{background:#fff;color:var(--hx-r)}.hx-btn-w:hover{background:var(--hx-l);color:var(--hx-b)}
+.hx-ghost{color:#fff;border:1px solid rgba(255,255,255,.6)}.hx-ghost:hover{background:rgba(255,255,255,.14)}
+.hx-eye{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:#FDE6E3;color:var(--hx-r);margin-bottom:16px}
+.hx-eye.light{background:var(--hx-l);color:var(--hx-b)}
+.hx-eye.blue{background:#fff;color:var(--hx-b)}
+.hx-two{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.hx-txt p{font-size:clamp(17px,1.8vw,20px);line-height:1.6;margin:0 0 16px}
+.hx-zones{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.hx-zone{padding:24px;border-radius:20px;border:2px solid var(--hx-b);color:var(--hx-b);background:#fff}
+.hx-zone .mono{font-size:12px;font-weight:600}
+.hx-zone h3{font-family:var(--f-display);font-size:24px;margin:10px 0 8px;letter-spacing:-.01em}
+.hx-zone p{margin:0;font-size:14.5px;line-height:1.55;color:#3c3a6b}
+.hx-zone.z1{background:var(--hx-b);color:#fff}.hx-zone.z1 p{color:#dcdbff}
+.hx-zone.z3{background:var(--hx-l)}
+.hx-makers{background:var(--hx-b);color:#fff;padding:96px 0;scroll-margin-top:70px}
+.hx-list{font-size:clamp(20px,2.6vw,34px);line-height:1.35;text-transform:uppercase;margin:36px 0 0;letter-spacing:-.005em}
+.hx-list a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.hx-list a:hover{color:var(--hx-l);border-color:var(--hx-l)}
+.hx-list .b{font-weight:700}
+.hx-list i{font-style:normal}
+.hx-note{margin:28px 0 0;font-size:14px;opacity:.75}
+.hx-soon{padding:30px;border-radius:22px;background:#FDE6E3}
+.hx-soon b{display:block;font-family:var(--f-display);font-size:28px;color:var(--hx-r);margin-bottom:8px}
+.hx-soon p{margin:0 0 20px;line-height:1.6}
+.hx-btn-r{background:var(--hx-r);color:#fff}.hx-btn-r:hover{background:#C92E1E}
+.hx-visit{background:var(--hx-l);color:var(--hx-b);padding:96px 0}
+.hx-visit .h2{color:var(--hx-b)}
+.hx-kv{display:grid;grid-template-columns:90px 1fr;gap:10px 16px;margin:28px 0;font-size:16px;line-height:1.5}
+.hx-kv dt{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+.hx-kv dd{margin:0;color:var(--ink)}
+.hx-btn-b{background:var(--hx-b);color:#fff}.hx-btn-b:hover{background:#2620B0}
+.hx-visit .faqs{background:#fff;border:0;border-radius:20px;padding:4px 22px}
+.hx-visit .faq:last-child{border-bottom:0}
+@media (max-width:860px){
+  .hx-two{grid-template-columns:1fr;gap:24px}
+  .hx-zones{grid-template-columns:1fr 1fr}
+  .hx-facts{grid-template-columns:1fr}
+  .hx-hero{padding:18px 0 44px}
+  .hx-makers,.hx-visit{padding:64px 0}
+}
+@media (max-width:520px){.hx-zones{grid-template-columns:1fr}}
