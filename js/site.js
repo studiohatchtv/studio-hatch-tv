@@ -32,7 +32,7 @@
   const soldBtn = () => `<span class="btn sold-btn" aria-disabled="true">${esc(t().soldOut)}</span>`;
   // bağlantılarda dil ve demo modu korunur
   const qs = (o={}) => { const p=new URLSearchParams(o); if(lang==="en") p.set("lang","en"); if(DEMO) p.set("demo","1"); const x=p.toString(); return x?"?"+x:""; };
-  const evUrl = e => `etkinlik.html${qs({id:e.id})}`;
+  const evUrl = e => /^HATCH UP/i.test((e.title&&(e.title.tr||e.title))||"") ? `hatch-up.html${qs()}` : `etkinlik.html${qs({id:e.id})}`;   // HATCH UP'ın kendi sayfası var
   const allDay = () => lang==="tr" ? "Tüm gün" : "All day";
   const timeTxt = e => !e.times.length ? allDay() : e.endTime ? `${e.times[0]}–${e.endTime}` : e.times.join(" · ");
   // gösterimler: etkinlik yardımcılarıyla uyumlu olsun diye date/end alanları da var
@@ -105,9 +105,15 @@
   window.hatchLang = setLang;
 
   // GEÇİCİ: HATCH UP · Yılbaşı Edition (20 Aralık) — bant etkinlik bitince (21 Aralık) kendiliğinden kalkar
+  const huAktif = () => new Date() < new Date("2026-12-21T00:00:00+03:00");
+  // ana sayfa şeridi (banner'ın altı): 20 Aralık bitene kadar HATCH UP, sonra Cultural Codes
+  const huStrip = () => { const tr=lang==="tr"; return `<a class="hx-strip" href="hatch-up.html${qs()}"><img class="hx-s-img" src="assets/hatch-up/poster.jpg" alt="" loading="lazy"><div class="wrap">
+      <span class="hx-s-eye mono">${tr?"Bu pazar · giriş ücretsiz":"This Sunday · free entry"}</span>
+      <span class="hx-s-t"><small class="mono">vol-01 · ${tr?"yılbaşı edition":"holiday edition"}</small><b lang="en">HATCH UP <i>creative pop-up market</i></b><em>${tr?"20 Aralık Pazar 12.00–22.00 · 33 marka, atölyeler, lezzet durakları":"Sun 20 Dec, 12:00–22:00 · 33 makers, workshops, food"}</em></span>
+      <span class="hx-s-btn">${tr?"Keşfet":"Explore"} <span class="arr">${ARR}</span></span></div></a>`; };
   function huBand(){
     const tr=lang==="tr";
-    if(new Date() < new Date("2026-12-21T00:00:00+03:00")) return `<a href="hatch-up.html"><b>HATCH UP · Yılbaşı Edition</b> · ${tr?"20 Aralık Pazar 12.00–22.00 · 30'dan fazla marka, atölyeler · Giriş ücretsiz":"Sun 20 Dec, 12:00–22:00 · 30+ makers, workshops · Free entry"} <span aria-hidden="true">→</span></a>`;
+    if(huAktif()) return `<a href="hatch-up.html"><b>HATCH UP · Yılbaşı Edition</b> · ${tr?"20 Aralık Pazar 12.00–22.00 · 30'dan fazla marka, atölyeler · Giriş ücretsiz":"Sun 20 Dec, 12:00–22:00 · 30+ makers, workshops · Free entry"} <span aria-hidden="true">→</span></a>`;
     return "";
   }
   function shell(){
@@ -175,7 +181,7 @@
     </div>`;
     }
     heroVideo();
-    if($("#huStrip")){ const g=new Date()<CC_BANT_SON; $("#huStrip").hidden=!g; $("#huStrip").innerHTML = g ? ccStrip() : ""; document.body.classList.toggle("cc-on", g); }
+    if($("#huStrip")){ const hx=huAktif(), g=hx||new Date()<CC_BANT_SON; $("#huStrip").hidden=!g; $("#huStrip").innerHTML = hx ? huStrip() : g ? ccStrip() : ""; document.body.classList.toggle("cc-on", g); }
     const tk=["Deneyimler","Local Makers","Buluşmalar",...["culture","wellness","nocturne"].map(p=>t().pillars[p][0])]; const tkH=tk.map(x=>`<span>${x}</span>`).join("");
     $("#ticker").innerHTML = `<div class="ticker-t" aria-hidden="true">${tkH+tkH+tkH+tkH}</div>`;
     $("#showsW").innerHTML = GL.length ? renderArt() : renderShows();
@@ -192,7 +198,7 @@
       <div class="dg-grid">${GAL.map((g,i)=>`<figure class="dg-f f${i} rv"><img src="assets/${g}.jpg" alt="${esc(t().gal[i])}" loading="lazy"><figcaption class="mono">${String(i+1).padStart(2,"0")} / ${esc(t().gal[i])}</figcaption></figure>`).join("")}</div></div>`;
     $("#makers").innerHTML = `<div class="makers-txt rv"><h2 class="h2">${t().makersH}</h2><p class="sub" style="color:var(--ink)">${esc(t().makersP)}</p><div><a class="btn btn-blue" href="#visit">${esc(t().makersBtn)} <span class="arr">${ARR}</span></a></div></div>
       <div class="makers-img rv"><img src="assets/magaza.jpg" alt="" loading="lazy"></div>`;
-    $("#join").innerHTML = (huBand() ? `<a class="hu-join rv" href="hatch-up.html"><span class="mono">HATCH UP · 20 Aralık · 12.00–22.00</span><b>${lang==="tr"?"Yılbaşı tasarım marketi":"Holiday design market"}</b><small>${lang==="tr"?"30'dan fazla marka, atölyeler, lezzet durakları · Giriş ücretsiz":"30+ makers, workshops, food · Free entry"}</small><span class="go">${ARR}</span></a>` : "") + `<div class="join rv"><div><h2 class="h2">${t().joinH}</h2><p class="sub" style="color:#fff;opacity:.85">${esc(t().joinP)}</p></div>
+    $("#join").innerHTML = `<div class="join rv"><div><h2 class="h2">${t().joinH}</h2><p class="sub" style="color:#fff;opacity:.85">${esc(t().joinP)}</p></div>
       <div class="join-opts">${t().joinOpts.map(([a,b],i)=>`<a class="join-opt" href="${JOIN_URL}?tur=${["tasarimci","atolye","etkinlik"][i]}#form"><span><small>${a}</small><b>${esc(b)}</b></span>${ARR}</a>`).join("")}</div></div>`;
     $("#visitG").innerHTML = `<div class="card rv"><h2 class="h2">${esc(t().visitH)}</h2>
         <dl class="kv"><dt>${esc(t().where)}</dt><dd>studio HATCH — High Garden AVM<br>Newline Konutları, Farabi Cd.<br>E Blok No: 12-E<br>16140 Nilüfer / Bursa</dd>

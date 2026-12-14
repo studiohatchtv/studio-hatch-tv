@@ -6,6 +6,10 @@
   const ARR = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
   const MAPS = "https://maps.app.goo.gl/r5HJbLXDrATRkBp79";
   const IG = "https://www.instagram.com/";
+  const SAYFA = "https://www.studiohatch.tv/hatch-up.html";
+  const GONDERI = "https://www.instagram.com/p/DgxVw1UiDst/";
+  const PAYLAS_METIN = "20 Aralık Pazar 12.00–22.00, studio HATCH'te HATCH UP: 33 marka, atölyeler, lezzet durakları. Giriş ücretsiz!";
+  const HIKAYE = [["assets/hatch-up/story-1.jpg","Kırmızı afiş"],["assets/hatch-up/story-2.jpg","Katılımcılar"]];
 
   // Afişteki sırayla katılımcılar · [ad, instagram hesabı(lar)] — hesaplar "Meet the makers" gönderisinden
   const MARKALAR = [
@@ -48,7 +52,7 @@
         <div><dt>Saat</dt><dd>12.00–22.00</dd></div>
         <div><dt>Giriş</dt><dd>Ücretsiz, herkese açık</dd></div>
       </dl>
-      <div class="hx-cta"><a class="btn hx-btn-w" href="#katilimcilar">Katılımcılar <span class="arr">${ARR}</span></a><a class="btn hx-ghost" href="${MAPS}" target="_blank" rel="noopener">Yol tarifi</a></div>
+      <div class="hx-cta"><a class="btn hx-btn-w" href="#katilimcilar">Katılımcılar <span class="arr">${ARR}</span></a><a class="btn hx-ghost" href="#paylas">Paylaş</a><a class="btn hx-ghost" href="${MAPS}" target="_blank" rel="noopener">Yol tarifi</a></div>
     </div></section>
 
     <section class="sec hx-intro"><div class="wrap hx-two">
@@ -65,6 +69,20 @@
       <h2 class="h2">${MARKALAR.length} yaratıcı marka<br>tek çatı altında.</h2>
       <p class="hx-list" lang="en">${MARKALAR.map(([ad,ig],i)=>{ const t=`<span class="${i%2?"b":""}">${esc(ad)}</span>`; return ig.length?`<a href="${IG}${esc(ig[0])}/" target="_blank" rel="noopener" title="@${esc(ig[0])}">${t}</a>`:t; }).join('<i aria-hidden="true">, </i>')}</p>
       <p class="hx-note">Markaların adına dokunarak Instagram hesaplarına gidebilirsin.</p>
+    </div></section>
+
+    <section class="sec hx-share" id="paylas"><div class="wrap">
+      <div class="hx-two">
+        <div><span class="hx-eye mono">Paylaş</span><h2 class="h2">Arkadaşlarını<br>da çağır.</h2>
+          <p class="hx-sub">Hikâye görsellerinden birini seç, Instagram hikâyende paylaş. <b>@studiohatchtv</b>'yi etiketlemeyi unutma.</p>
+          <div class="hx-sh-btns">
+            <a class="btn hx-btn-wa" href="https://wa.me/?text=${encodeURIComponent(PAYLAS_METIN+" "+SAYFA)}" target="_blank" rel="noopener">WhatsApp'ta gönder</a>
+            <button class="btn hx-btn-line" type="button" id="hxKopyala">Linki kopyala</button>
+            <a class="btn hx-btn-line" href="${GONDERI}" target="_blank" rel="noopener">Instagram gönderisi</a>
+          </div>
+          <p class="hx-sh-durum" id="hxDurum" role="status" aria-live="polite"></p></div>
+        <div class="hx-stories">${HIKAYE.map(([src,ad],i)=>`<figure class="hx-story"><img src="${src}" width="1080" height="1920" alt="${esc(ad)} hikâye görseli" loading="lazy"><button class="btn ${i?"hx-btn-b":"hx-btn-r"}" type="button" data-hikaye="${i}">Hikâyende paylaş</button><a class="hx-indir" href="${src}" download="hatch-up-hikaye-${i+1}.jpg">Görseli indir</a></figure>`).join("")}</div>
+      </div>
     </div></section>
 
     <section class="sec hx-prog"><div class="wrap hx-two">
@@ -93,5 +111,22 @@
     const ld2=document.createElement("script"); ld2.type="application/ld+json";
     ld2.textContent=JSON.stringify({ "@context":"https://schema.org", "@type":"FAQPage", mainEntity:SSS.map(([q,a])=>({ "@type":"Question", name:q, acceptedAnswer:{ "@type":"Answer", text:a } })) });
     document.head.appendChild(ld2);
+    paylasimBagla();
   };
+
+  function paylasimBagla(){
+    const durum=document.getElementById("hxDurum"), yaz=m=>{ durum.textContent=m; };
+    document.getElementById("hxKopyala").addEventListener("click",async()=>{
+      try{ await navigator.clipboard.writeText(SAYFA); yaz("Link kopyalandı."); }catch(e){ yaz(SAYFA); }
+    });
+    document.querySelectorAll("[data-hikaye]").forEach(b=>b.addEventListener("click",async()=>{
+      const [src]=HIKAYE[+b.dataset.hikaye], ad=`hatch-up-hikaye-${+b.dataset.hikaye+1}.jpg`;
+      try{
+        const blob=await (await fetch(src)).blob(), dosya=new File([blob],ad,{ type:"image/jpeg" });
+        if(navigator.canShare && navigator.canShare({ files:[dosya] })){ await navigator.share({ files:[dosya], title:"HATCH UP · 20 Aralık", text:PAYLAS_METIN+" "+SAYFA }); return; }
+        const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=ad; document.body.appendChild(a); a.click(); a.remove();
+        yaz("Görsel indirildi. Telefonundan Instagram hikâyene ekleyebilirsin.");
+      }catch(e){ if(e && e.name!=="AbortError") yaz("Paylaşılamadı; “Görseli indir”i deneyebilirsin."); }
+    }));
+  }
 })();

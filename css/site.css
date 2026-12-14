@@ -963,3 +963,36 @@ body[data-page="cc"] .sub{color:rgba(255,255,255,.72)}
   .hx-makers,.hx-visit{padding:64px 0}
 }
 @media (max-width:520px){.hx-zones{grid-template-columns:1fr}}
+.hx-share{background:#fff}
+.hx-sub{font-size:17px;line-height:1.6;margin:18px 0 24px;max-width:30em}
+.hx-sh-btns{display:flex;flex-wrap:wrap;gap:10px}
+.hx-btn-wa{background:#25D366;color:#073b1d}.hx-btn-wa:hover{background:#1FB857}
+.hx-btn-line{background:transparent;color:var(--ink);border:1px solid rgba(23,24,28,.2);font:inherit;font-weight:600;font-size:15px;cursor:pointer}.hx-btn-line:hover{background:var(--paper-2)}
+.hx-sh-durum{min-height:22px;font-size:14px;color:var(--hx-b);margin:12px 0 0}
+.hx-stories{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hx-story{margin:0;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.hx-story img{width:100%;height:auto;border-radius:16px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.hx-story button{border:0;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.hx-indir{text-align:center;font-size:13.5px;color:var(--muted);text-decoration:underline}
+/* ana sayfa HATCH UP şeridi (20 Aralık'a kadar) */
+.hx-strip{display:block;position:relative;overflow:hidden;color:#fff;background:var(--hx-r);isolation:isolate}
+.hx-s-img{position:absolute;right:0;top:0;height:100%;width:52%;object-fit:cover;object-position:62% 72%;z-index:-2}
+.hx-strip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--hx-r) 46%,rgba(235,60,42,.6) 62%,rgba(235,60,42,0) 82%)}
+.hx-strip .wrap{display:flex;align-items:center;gap:26px;padding-top:18px;padding-bottom:18px}
+.hx-s-eye{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border-radius:4px;white-space:nowrap;background:var(--hx-l);color:var(--hx-b);font-weight:700}
+.hx-s-t{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.hx-s-t small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hx-b);font-weight:700}
+.hx-s-t b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(22px,2.4vw,32px);line-height:1;letter-spacing:-.01em}
+.hx-s-t b i{font-style:normal;font-weight:400;letter-spacing:0}
+.hx-s-t em{font-style:normal;font-size:14px;opacity:.95}
+.hx-s-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--hx-r);font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;white-space:nowrap;transition:transform .15s}
+.hx-strip:hover .hx-s-btn{transform:translateX(3px)}
+@media (max-width:860px){
+  .hx-s-img{width:100%;opacity:.35}
+  .hx-strip::before{background:linear-gradient(0deg,var(--hx-r) 10%,rgba(235,60,42,.55))}
+  .hx-strip .wrap{gap:14px}
+  .hx-s-eye{display:none}
+  .hx-s-t b{font-size:20px}.hx-s-t b i{display:block;font-size:15px;margin-top:3px}.hx-s-t em{font-size:13px}
+  .hx-s-btn{padding:10px 14px;font-size:14px}
+  .hx-stories{gap:12px}
+}
