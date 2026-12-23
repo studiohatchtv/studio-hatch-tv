@@ -171,7 +171,7 @@
     const simdi = f.date<=today();
     $("#hero").innerHTML = `<div class="wrap">
       <div class="rv">
-        <div class="eyebrow mono">${simdi?`<span class="live"></span>${esc(t().nowShowing)}`:(lang==="tr"?"Yakında":"Coming up")} · ${esc(f.show ? (lang==="tr"?"Immersive gösterim":"Immersive show") : L(f.tur))}</div>
+        <div class="eyebrow mono">${simdi?`<span class="live"></span>${esc(t().nowShowing)}${f.show&&f.end!==FOREVER?` · ${lang==="tr"?"Son gün "+fmt(f.end,{day:"numeric",month:"long"}):"Last day "+fmt(f.end,{day:"numeric",month:"long"})}`:""}`:(lang==="tr"?"Yakında":"Coming up")+(f.show?" · "+fmt(f.date,{day:"numeric",month:"long"}):"")} · ${esc(f.show ? (lang==="tr"?"Immersive gösterim":"Immersive show") : L(f.tur))}</div>
         <h1>${f.show ? `${L(f.sub)?`<span>${esc(L(f.sub))}</span>`:""}${esc(L(f.title))}` : (()=>{ const [a,b]=L(f.title).split(": "); return b?`<span>${esc(a)}</span>${esc(b)}`:esc(a); })()}</h1>
         <p class="lead">${esc(L(f.short))}</p>
         <div class="slots">${f.show && !f.times.length && L(f.hours) ? `<div class="slots-l">${esc(t().shHours)}</div><div class="slots-r"><span class="slot next">${esc(L(f.hours))}</span></div>` : slotsHtml(f)}</div>
