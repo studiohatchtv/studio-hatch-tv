@@ -160,7 +160,7 @@
     const pg=$("#progGise"); if(pg) pg.innerHTML=giseHtml();
     const gelecek = EV.filter(e=>endOf(e)>=today());
     const f = SH.find(g=>g.featured&&g.start) || SH.find(g=>g.featured&&onNow(g)) || SH.find(onNow) || SH.find(g=>g.featured) || gelecek.find(e=>e.featured) || SH[0] || gelecek.find(isRun) || gelecek[0];
-    heroItem = f;
+    heroItem = f; $("#hero").classList.toggle("hero-cc", !!(f&&f.show&&/cultural codes of t/i.test((f.title&&f.title.tr)||"")));
     const fUrl = f && (f.show ? shUrl(f) : evUrl(f));
     if(!f){
       $("#hero").innerHTML = `<div class="wrap"><div class="rv"><div class="eyebrow">studio HATCH · Nilüfer, Bursa</div>
@@ -174,7 +174,7 @@
         <div class="eyebrow mono">${simdi?`<span class="live"></span>${esc(t().nowShowing)}${f.show&&f.end!==FOREVER?` · ${lang==="tr"?"Son gün "+fmt(f.end,{day:"numeric",month:"long"}):"Last day "+fmt(f.end,{day:"numeric",month:"long"})}`:""}`:(lang==="tr"?"Yakında":"Coming up")+(f.show?" · "+fmt(f.date,{day:"numeric",month:"long"}):"")} · ${esc(f.show ? (lang==="tr"?"Immersive gösterim":"Immersive show") : L(f.tur))}</div>
         <h1>${f.show ? `${f.artist?`<span>${esc(f.artist)}</span>`:L(f.sub)?`<span>${esc(L(f.sub))}</span>`:""}${esc(L(f.title))}` : (()=>{ const [a,b]=L(f.title).split(": "); return b?`<span>${esc(a)}</span>${esc(b)}`:esc(a); })()}</h1>
         <p class="lead">${esc(L(f.short))}</p>
-        ${f.show&&f.artist&&/cultural codes of t/i.test(f.title.tr||"")?`<div class="hx-art"><img src="${CC_A}hakan-yilmaz.jpg" alt="" width="56" height="56"><span><small class="mono">${lang==="tr"?"Sanatçı":"Artist"}</small><b>Hakan Yılmaz</b><em>${lang==="tr"?"Sanat tarihçisi · Çağdaş medya sanatçısı":"Art historian · Contemporary media artist"}</em></span></div>`:""}<div class="slots">${f.show && !simdi ? `<div class="slots-l">${lang==="tr"?"İlk gösterim":"Opens"}</div><div class="slots-r"><span class="slot next">${esc(fmt(f.date,{day:"numeric",month:"long",year:"numeric"}))}</span></div>` : f.show && !f.times.length && L(f.hours) ? `<div class="slots-l">${esc(t().shHours)}</div><div class="slots-r"><span class="slot next">${esc(L(f.hours))}</span></div>` : slotsHtml(f)}</div>
+        ${f.show&&f.artist&&/cultural codes of t/i.test(f.title.tr||"")?`<div class="hx-art"><img src="${CC_A}hakan-yilmaz.jpg" alt="" width="56" height="56"><span><small class="mono">${lang==="tr"?"Sanatçı":"Artist"}</small><b>Hakan Yılmaz</b><em>${lang==="tr"?"Sanat tarihçisi · Çağdaş medya sanatçısı":"Art historian · Contemporary media artist"}</em></span></div>`:""}<div class="slots">${f.show && !simdi ? "" : f.show && !f.times.length && L(f.hours) ? `<div class="slots-l">${esc(t().shHours)}</div><div class="slots-r"><span class="slot next">${esc(L(f.hours))}</span></div>` : slotsHtml(f)}</div>
         <div class="hero-cta">${f.soldOut?soldBtn():""}${f.ticketUrl&&!f.soldOut?`<a class="btn btn-white" href="${esc(f.ticketUrl)}" target="_blank" rel="noopener">${esc(t().buy)} <span class="arr">${ARR}</span></a>`:""}<a class="btn ${f.ticketUrl&&!f.soldOut?"btn-line":"btn-white"}" href="${fUrl}">${esc(f.show?t().explore:t().details)}</a></div>
       </div>
       <div class="hero-art tech"><img class="${f.blend?"blend":""}" src="${esc(f.show&&/cultural codes of t/i.test(f.title.tr||"")?CC_A+"hero-loop.jpg":f.image)}" alt="" fetchpriority="high">${f.durationMin?`<div class="badge-40"><b>${f.durationMin}'</b><small>${esc(t().minutes)}</small></div>`:""}</div>
