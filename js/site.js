@@ -159,7 +159,7 @@
   function home(){
     const pg=$("#progGise"); if(pg) pg.innerHTML=giseHtml();
     const gelecek = EV.filter(e=>endOf(e)>=today());
-    const f = SH.find(g=>g.featured&&onNow(g)) || SH.find(onNow) || SH.find(g=>g.featured) || gelecek.find(e=>e.featured) || SH[0] || gelecek.find(isRun) || gelecek[0];
+    const f = SH.find(g=>g.featured&&g.start) || SH.find(g=>g.featured&&onNow(g)) || SH.find(onNow) || SH.find(g=>g.featured) || gelecek.find(e=>e.featured) || SH[0] || gelecek.find(isRun) || gelecek[0];
     heroItem = f;
     const fUrl = f && (f.show ? shUrl(f) : evUrl(f));
     if(!f){
@@ -172,16 +172,16 @@
     $("#hero").innerHTML = `<div class="wrap">
       <div class="rv">
         <div class="eyebrow mono">${simdi?`<span class="live"></span>${esc(t().nowShowing)}${f.show&&f.end!==FOREVER?` · ${lang==="tr"?"Son gün "+fmt(f.end,{day:"numeric",month:"long"}):"Last day "+fmt(f.end,{day:"numeric",month:"long"})}`:""}`:(lang==="tr"?"Yakında":"Coming up")+(f.show?" · "+fmt(f.date,{day:"numeric",month:"long"}):"")} · ${esc(f.show ? (lang==="tr"?"Immersive gösterim":"Immersive show") : L(f.tur))}</div>
-        <h1>${f.show ? `${L(f.sub)?`<span>${esc(L(f.sub))}</span>`:""}${esc(L(f.title))}` : (()=>{ const [a,b]=L(f.title).split(": "); return b?`<span>${esc(a)}</span>${esc(b)}`:esc(a); })()}</h1>
+        <h1>${f.show ? `${f.artist?`<span>${esc(f.artist)}</span>`:L(f.sub)?`<span>${esc(L(f.sub))}</span>`:""}${esc(L(f.title))}` : (()=>{ const [a,b]=L(f.title).split(": "); return b?`<span>${esc(a)}</span>${esc(b)}`:esc(a); })()}</h1>
         <p class="lead">${esc(L(f.short))}</p>
-        <div class="slots">${f.show && !f.times.length && L(f.hours) ? `<div class="slots-l">${esc(t().shHours)}</div><div class="slots-r"><span class="slot next">${esc(L(f.hours))}</span></div>` : slotsHtml(f)}</div>
+        ${f.show&&f.artist&&/cultural codes of t/i.test(f.title.tr||"")?`<div class="hx-art"><img src="${CC_A}hakan-yilmaz.jpg" alt="" width="56" height="56"><span><small class="mono">${lang==="tr"?"Sanatçı":"Artist"}</small><b>Hakan Yılmaz</b><em>${lang==="tr"?"Sanat tarihçisi · Çağdaş medya sanatçısı":"Art historian · Contemporary media artist"}</em></span></div>`:""}<div class="slots">${f.show && !simdi ? `<div class="slots-l">${lang==="tr"?"İlk gösterim":"Opens"}</div><div class="slots-r"><span class="slot next">${esc(fmt(f.date,{day:"numeric",month:"long",year:"numeric"}))}</span></div>` : f.show && !f.times.length && L(f.hours) ? `<div class="slots-l">${esc(t().shHours)}</div><div class="slots-r"><span class="slot next">${esc(L(f.hours))}</span></div>` : slotsHtml(f)}</div>
         <div class="hero-cta">${f.soldOut?soldBtn():""}${f.ticketUrl&&!f.soldOut?`<a class="btn btn-white" href="${esc(f.ticketUrl)}" target="_blank" rel="noopener">${esc(t().buy)} <span class="arr">${ARR}</span></a>`:""}<a class="btn ${f.ticketUrl&&!f.soldOut?"btn-line":"btn-white"}" href="${fUrl}">${esc(f.show?t().explore:t().details)}</a></div>
       </div>
-      <div class="hero-art tech"><img class="${f.blend?"blend":""}" src="${esc(f.image)}" alt="" fetchpriority="high">${f.durationMin?`<div class="badge-40"><b>${f.durationMin}'</b><small>${esc(t().minutes)}</small></div>`:""}</div>
+      <div class="hero-art tech"><img class="${f.blend?"blend":""}" src="${esc(f.show&&/cultural codes of t/i.test(f.title.tr||"")?CC_A+"hero-loop.jpg":f.image)}" alt="" fetchpriority="high">${f.durationMin?`<div class="badge-40"><b>${f.durationMin}'</b><small>${esc(t().minutes)}</small></div>`:""}</div>
     </div>`;
     }
     heroVideo();
-    if($("#huStrip")){ const hx=huAktif(), g=hx||new Date()<CC_BANT_SON; $("#huStrip").hidden=!g; $("#huStrip").innerHTML = hx ? huStrip() : g ? ccStrip() : ""; document.body.classList.toggle("cc-on", g); }
+    if($("#huStrip")){ const hx=huAktif(), g=hx||!!friStrip()||(new Date()<CC_BANT_SON&&!/cultural codes of t/i.test((heroItem&&heroItem.title&&heroItem.title.tr)||"")); $("#huStrip").hidden=!g; $("#huStrip").innerHTML = hx ? huStrip() : friStrip() || (g && !/cultural codes of t/i.test((heroItem&&heroItem.title&&heroItem.title.tr)||"") ? ccStrip() : ""); document.body.classList.toggle("cc-on", g); }
     const tk=["Deneyimler","Local Makers","Buluşmalar",...["culture","wellness","nocturne"].map(p=>t().pillars[p][0])]; const tkH=tk.map(x=>`<span>${x}</span>`).join("");
     $("#ticker").innerHTML = `<div class="ticker-t" aria-hidden="true">${tkH+tkH+tkH+tkH}</div>`;
     $("#showsW").innerHTML = GL.length ? renderArt() : renderShows();
@@ -656,6 +656,12 @@
       <span class="cc-s-eye mono">${esc(on?c.bandOn:(lang==="tr"?"Çok yakında":"Coming soon"))}</span>
       <span class="cc-s-t"><small class="mono">${esc(c.title)}</small><b lang="en">Cultural <i>Codes of Türkiye</i></b><em>${esc(on?c.bandOn:(lang==="tr"?"İlk gösterim 8 Ocak 2027":"Opens 8 January 2027"))}<span class="cc-s-hq"> · studio HATCH</span></em></span>
       <span class="cc-s-btn">${esc(c.bandBtn)} <span class="arr">${ARR}</span></span></div></a>`; };
+  // Frida son günler şeridi: gösterim bitene kadar
+  const friStrip = () => { const fr=SH.find(g=>/frida/i.test((g.title&&g.title.tr)||"")&&g.end!==FOREVER&&onNow(g)); if(!fr) return ""; const tr=lang==="tr", son=fmt(fr.end,{day:"numeric",month:"long"});
+    return `<a class="cc-strip fr-strip" href="${esc(fr.ticketUrl||shUrl(fr))}" ${fr.ticketUrl?'target="_blank" rel="noopener"':""}><img class="cc-s-img" src="${esc(fr.image)}" alt="" loading="lazy"><div class="wrap">
+      <span class="cc-s-eye mono fr-eye">${tr?"Son günler":"Final days"}</span>
+      <span class="cc-s-t"><small class="mono">${tr?"Immersive gösterim · Kökler ve İzler":"Immersive show · Roots and Traces"}</small><b>Frida <i>Kahlo</i></b><em><strong class="fr-son">${tr?"Son gün "+son:"Last day "+son}</strong> · ${tr?"her gün 13.00–22.00":"daily 1pm–10pm"}</em></span>
+      <span class="cc-s-btn">${esc(t().buy)} <span class="arr">${ARR}</span></span></div></a>`; };
   const ccBand = () => new Date() < CC_BANT_SON ? `<a href="cultural-codes.html${qs()}"><b>Cultural Codes of Türkiye</b> · ${esc(ccAcik()?ccC().bandOn:ccC().band)} <span aria-hidden="true">→</span></a>` : "";
   function ccPage(){
     const c=ccC(), A=CC_A, on=ccAcik(), gun=Math.ceil((CC_ILK-new Date())/864e5);

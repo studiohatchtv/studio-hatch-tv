@@ -996,3 +996,14 @@ body[data-page="cc"] .sub{color:rgba(255,255,255,.72)}
   .hx-s-btn{padding:10px 14px;font-size:14px}
   .hx-stories{gap:12px}
 }
+
+/* Frida son günler şeridi + açılıştaki sanatçı kartı */
+.fr-strip .cc-s-img{object-position:center 20%}
+.fr-eye{border-color:#CFF754;color:#CFF754}
+.fr-son{color:#CFF754;font-weight:800;font-size:1.15em}
+.hx-art{display:flex;align-items:center;gap:14px;margin:4px 0 22px}
+.hx-art img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.7)}
+.hx-art span{display:flex;flex-direction:column;gap:2px}
+.hx-art small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.hx-art b{font-size:20px;line-height:1.1}
+.hx-art em{font-style:normal;font-size:13px;opacity:.75}
