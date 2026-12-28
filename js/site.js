@@ -116,14 +116,21 @@
     if(huAktif()) return `<a href="hatch-up.html"><b>HATCH UP · Yılbaşı Edition</b> · ${tr?"20 Aralık Pazar 12.00–22.00 · 30'dan fazla marka, atölyeler · Giriş ücretsiz":"Sun 20 Dec, 12:00–22:00 · 30+ makers, workshops · Free entry"} <span aria-hidden="true">→</span></a>`;
     return "";
   }
+  // Masterclass başvuru bandı: 5 Ocak 2027 23.59'a kadar tüm sayfalarda (masterclass sayfası hariç)
+  function mcBand(){
+    if(new Date() >= new Date("2027-01-06T00:00:00+03:00")) return "";
+    const tr=lang==="tr";
+    return `<a href="masterclass.html"><b>${tr?"Hakan Yılmaz ile Dijital Sanat Masterclass":"Digital Art Masterclass with Hakan Yılmaz"}</b> · <span class="mc-bl">${tr?"9 Ocak Cumartesi 10.00–12.00 · Ücretsiz, başvuru ile · Son başvuru 5 Ocak":"Sat 9 Jan, 10:00–12:00 · Free, by application · Apply by 5 Jan"}</span><span class="mc-bs">${tr?"9 Ocak · Başvur":"9 Jan · Apply"}</span> <span aria-hidden="true">→</span></a>`;
+  }
   function shell(){
     document.documentElement.lang = lang;
     const n=t().nav, ids=["gosterimler","program","makers","visit"];
     const home = !document.body.dataset.page || document.body.dataset.page==="home";
     const hu = home ? "" : huBand();   // ana sayfada kırmızı bant banner'ın altında (#huStrip)
     const cc = home || document.body.dataset.page==="cc" ? "" : ccBand();
-    const band = DEMO ? t().proto : hu ? hu : cc ? cc : (ayar("duyuru") ? esc(ayar("duyuru")) : (PREVIEW ? (lang==="tr" ? "<b>Önizleme.</b> Site henüz yayında değil; program Flow'dan canlı geliyor." : "<b>Preview.</b> Not public yet; the program is live from Flow.") : ""));
-    $("#proto").innerHTML = band; $("#proto").style.display = band ? "" : "none"; $("#proto").classList.toggle("hu-band", !!hu && !DEMO); $("#proto").classList.toggle("cc-band", !hu && !!cc && !DEMO);
+    const mc = hu || document.body.dataset.page==="mc" ? "" : mcBand();
+    const band = DEMO ? t().proto : hu ? hu : mc ? mc : cc ? cc : (ayar("duyuru") ? esc(ayar("duyuru")) : (PREVIEW ? (lang==="tr" ? "<b>Önizleme.</b> Site henüz yayında değil; program Flow'dan canlı geliyor." : "<b>Preview.</b> Not public yet; the program is live from Flow.") : ""));
+    $("#proto").innerHTML = band; $("#proto").style.display = band ? "" : "none"; $("#proto").classList.toggle("hu-band", !!(hu||mc) && !DEMO); $("#proto").classList.toggle("cc-band", !hu && !mc && !!cc && !DEMO); document.body.classList.toggle("band-on", !!band);
     $("#nav").innerHTML = n.map((x,i)=> i===0
         ? `<div class="nav-dd"><a class="nav-top" href="index.html${qs()}#gosterimler" aria-haspopup="true">${esc(x)}</a>
             <div class="dd">${t().navArt.map(([a,b,h])=>`<a href="index.html${qs()}#${h}"><b>${esc(a)}</b><small>${esc(b)}</small></a>`).join("")}</div></div>`

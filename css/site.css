@@ -1089,3 +1089,7 @@ body[data-page="mc"]{background:var(--paper)}
   .mc-hero::after{background:linear-gradient(0deg,rgba(11,16,63,.98) 35%,rgba(11,16,63,.7))}
 }
 @media (max-width:560px){ .mc-facts{grid-template-columns:1fr} }
+@media (min-width:981px){ .art.cc-on.band-on .hero.hero-cc .wrap{min-height:calc(100svh - 77px - 116px - 56px - 38px)} }
+@media (min-width:981px) and (max-height:820px){ .art.cc-on.band-on .hero.hero-cc .wrap{padding-top:16px;padding-bottom:16px} .art.cc-on.band-on .hero.hero-cc h1{margin:10px 0 8px} .band-on .hero-cc .hero-cta{margin-top:16px} }
+.mc-bs{display:none}
+@media (max-width:640px){ .mc-bl{display:none} .mc-bs{display:inline} }
