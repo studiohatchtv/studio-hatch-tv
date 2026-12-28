@@ -690,7 +690,7 @@
       <div class="rv"><span class="cc-k mono">02 / ${esc(c.artK)}</span><h2 class="h2">${esc(c.artName)}</h2><p class="cc-art-r mono">${esc(c.artRole)}</p>
         ${c.art.map(x=>`<p>${esc(x)}</p>`).join("")}
         <blockquote class="cc-q">“${esc(c.artQ)}”</blockquote>
-        <div class="cc-art-l"><a class="btn cc-ghost" href="https://instagram.com/hakanyilmaz.io" target="_blank" rel="noopener">Instagram ↗</a><a class="btn cc-ghost" href="https://www.behance.net/hakanyilmaz" target="_blank" rel="noopener">Behance ↗</a></div>
+        <div class="cc-art-l">${new Date()<new Date("2027-01-06T00:00:00+03:00")?`<a class="btn btn-white" href="masterclass.html">${lang==="tr"?"Masterclass · 9 Ocak · Başvur":"Masterclass · 9 Jan · Apply"} <span class="arr">${ARR}</span></a>`:""}<a class="btn cc-ghost" href="https://instagram.com/hakanyilmaz.io" target="_blank" rel="noopener">Instagram ↗</a><a class="btn cc-ghost" href="https://www.behance.net/hakanyilmaz" target="_blank" rel="noopener">Behance ↗</a></div>
       </div>
     </div></section>
     <section class="sec cc-teaser" id="teaser"><div class="wrap">
@@ -714,7 +714,7 @@
       bg.appendChild(v); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
     }
   }
-  function render(){ shell(); const pg=document.body.dataset.page; if(pg==="event") eventPage(); else if(pg==="show") showPage(); else if(pg==="kvkk") kvkkPage(); else if(pg==="hatchup") window.hatchupPage(); else if(pg==="katil") window.katilPage(); else if(pg==="visit") visitPage(); else if(pg==="cc") ccPage(); else home(); reveal(); stories(); }
+  function render(){ shell(); const pg=document.body.dataset.page; if(pg==="event") eventPage(); else if(pg==="show") showPage(); else if(pg==="kvkk") kvkkPage(); else if(pg==="hatchup") window.hatchupPage(); else if(pg==="katil") window.katilPage(); else if(pg==="mc") window.mcPage(); else if(pg==="visit") visitPage(); else if(pg==="cc") ccPage(); else home(); reveal(); stories(); }
   window.addEventListener("scroll", ()=>$(".hd").classList.toggle("scrolled", scrollY>8), { passive:true });
   window.hatchMenu = () => $("#nav").classList.toggle("open");
   document.addEventListener("click", ev=>{ if(ev.target.closest("#nav a")) $("#nav").classList.remove("open"); });
