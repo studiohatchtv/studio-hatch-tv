@@ -623,16 +623,16 @@
   /* ---------- CULTURAL CODES OF TÜRKİYE (cultural-codes.html) — ilk gösterim 8 Ocak 2027 ---------- */
   const CC_ILK = new Date("2027-01-08T00:00:00+03:00"), CC_BANT_SON = new Date("2027-02-01T00:00:00+03:00");
   const CC_A = "assets/cultural-codes/";
-  const CC_GAL = ["kemer-mavi.jpg","poster.jpg","kemer-kizil.jpg","kare-1.jpg","kemer-altin.jpg","kare-2.jpg","kare-3.jpg"];
+  const CC_GAL = ["foy-kapak.jpg","kemer-mavi.jpg","kemer-kizil.jpg","kare-1.jpg","kemer-altin.jpg","kare-2.jpg","kare-3.jpg"];
   const CC = {
     tr:{ title:"Immersive dijital sergi", eye:"Immersive dijital sergi · Çok yakında", eyeOn:"Immersive dijital sergi · Şimdi gösterimde",
-      lead:"Bozkırdan imparatorluğa, 2500 yıllık görsel kültür. Çinilerin, desenlerin ve kemerlerin sakladığı kodlar ışık, ses ve hareketle studio HATCH'in immersive odasında yeniden canlanıyor.",
+      lead:"Pazırık halısından günümüze uzanan 2.500 yıllık bir görsel bellek yolculuğu. Çinilerin, desenlerin ve kemerlerin sakladığı kodlar ışık, ses ve hareketle studio HATCH'in immersive odasında yeniden canlanıyor.",
       ilk:"İlk gösterim", tarih:"8 Ocak 2027", tixK:"Bilet", tixV:"Satışta · Passo", gun:"gün kaldı", cta1:"Bilet al", cta2:"Teaser'ı izle",
       aboutK:"Sergi", aboutH:"Anadolu'nun görsel hafızası, dijital bir anlatıda.",
-      about:["Cultural Codes of Türkiye, Anadolu'nun yüzyıllar boyunca biriktirdiği görsel dili bugünün teknolojisiyle yeniden okuyan immersive bir dijital sergi.",
-             "Çini motiflerinden geometrik yıldız desenlerine, taç kapılardan minyatür figürlerine uzanan bir yolculuk; görüntüler duvarlardan zemine akarken odanın dört bir yanını sarıyor.",
-             "Sergi, Hakan Yılmaz Studio imzası taşıyor."],
-      facts:[["Tür","Immersive dijital sergi"],["Üretim","Hakan Yılmaz Studio"],["İlk gösterim","8 Ocak 2027"],["Yer","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Bilet","Biletler Passo'da satışta."]],
+      about:["Sanat tarihçisi ve çağdaş medya sanatçısı Hakan Yılmaz tarafından studio HATCH için özel olarak tasarlanan Cultural Codes, Türk görsel kültürünün farklı coğrafyalarda ve kültürel karşılaşmalar içinde geçirdiği dönüşümleri ele alıyor.",
+             "Bozkırın dokumalarından mimari yapılara, yazılı anıtlardan Cumhuriyet'in modernleşme deneyimine uzanan seçili eserler; dijital hareket, ışık ve ses aracılığıyla yeniden yorumlanıyor.",
+             "28 dakikalık bu görsel-işitsel deneyim, kültürel belleğin izlerini geçmişten bugüne taşıyarak izleyiciyi çevreleyen yeni bir anlatıya dönüştürüyor."],
+      facts:[["Tür","Immersive dijital sergi"],["Üretim","Hakan Yılmaz Studio"],["İlk gösterim","8 Ocak 2027"],["Deneyim süresi","28 dakika"],["Yer","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Bilet","Biletler Passo'da satışta."]],
       artK:"Sanatçı", artName:"Hakan Yılmaz", artRole:"Sanat tarihçisi · Çağdaş medya sanatçısı",
       art:["Hakan Yılmaz, İstanbul'da çalışan bir sanat tarihçisi ve çağdaş medya sanatçısı. Mimar Sinan Güzel Sanatlar Üniversitesi Sanat Tarihi bölümünden mezun olan Yılmaz; çini, ebru, minyatür, tezhip ve hat gibi geleneksel Türk sanatlarını yapay zekâ dahil güncel dijital araçlarla yeniden yorumluyor.",
            "Selçuklu geometrisi, Osmanlı minyatürü ve tezhibi en çok beslendiği kaynaklar arasında. 14. yüzyıl çini motiflerinden yola çıkan “Gate of Eternity” serisi New York'taki Metropolitan Museum'a kadar uzandı; işleri İBB Dijital Deneyim Merkezi'ndeki “Gelenekten Geleceğe” sergisinde de yer aldı."],
@@ -642,13 +642,13 @@
       nlK:"Haber al", nlH:"Özel seansları ilk sen duy.", nlP:"Cultural Codes of Türkiye'nin özel seansları ve yeni programlar bültende ilk duyurulur.",
       back:"Immersive Gösterimler", band:"Çok yakında · İlk gösterim 8 Ocak 2027", bandOn:"Şimdi gösterimde", bandBtn:"Keşfet" },
     en:{ title:"Immersive digital exhibition", eye:"Immersive digital exhibition · Coming soon", eyeOn:"Immersive digital exhibition · Now showing",
-      lead:"From the steppe to an empire: 2,500 years of visual culture. The codes hidden in tiles, patterns and arches come alive with light, sound and motion in studio HATCH's immersive room.",
+      lead:"A 2,500-year journey through visual memory, from the Pazyryk carpet to today. The codes hidden in tiles, patterns and arches come alive with light, sound and motion in studio HATCH's immersive room.",
       ilk:"Opens", tarih:"8 January 2027", tixK:"Tickets", tixV:"On sale · Passo", gun:"days to go", cta1:"Buy tickets", cta2:"Watch the teaser",
       aboutK:"Exhibition", aboutH:"Anatolia's visual memory, told digitally.",
-      about:["Cultural Codes of Türkiye is an immersive digital exhibition that rereads the visual language Anatolia has built up over centuries through today's technology.",
-             "A journey from tile motifs to geometric star patterns, from monumental portals to miniature figures, with images flowing from the walls to the floor all around you.",
-             "The exhibition is created by Hakan Yılmaz Studio."],
-      facts:[["Type","Immersive digital exhibition"],["Created by","Hakan Yılmaz Studio"],["Opens","8 January 2027"],["Venue","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Tickets","Tickets on sale on Passo."]],
+      about:["Designed especially for studio HATCH by art historian and contemporary media artist Hakan Yılmaz, Cultural Codes explores how Turkish visual culture has transformed across different geographies and cultural encounters.",
+             "Selected works, from the weavings of the steppe to architecture, from written monuments to the Republic's experience of modernisation, are reinterpreted through digital motion, light and sound.",
+             "This 28-minute audiovisual experience carries the traces of cultural memory from the past to the present, turning them into a new narrative that surrounds the visitor."],
+      facts:[["Type","Immersive digital exhibition"],["Created by","Hakan Yılmaz Studio"],["Opens","8 January 2027"],["Duration","28 minutes"],["Venue","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Tickets","Tickets on sale on Passo."]],
       artK:"Artist", artName:"Hakan Yılmaz", artRole:"Art historian · Contemporary media artist",
       art:["Hakan Yılmaz is an art historian and contemporary media artist based in Istanbul. A graduate of the Art History department at Mimar Sinan Fine Arts University, he reinterprets traditional Turkish arts such as tile, marbling, miniature, illumination and calligraphy through today's digital tools, including artificial intelligence.",
            "Seljuk geometry, Ottoman miniatures and illumination are among his main sources of inspiration. His “Gate of Eternity” series, built on 14th-century tile motifs, made its way to the Metropolitan Museum in New York, and his work was featured in the “From Tradition to the Future” exhibition at the IBB Digital Experience Center."],
