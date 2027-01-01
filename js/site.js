@@ -37,7 +37,8 @@
   const timeTxt = e => !e.times.length ? allDay() : e.endTime ? `${e.times[0]}–${e.endTime}` : e.times.join(" · ");
   // gösterimler: etkinlik yardımcılarıyla uyumlu olsun diye date/end alanları da var
   const CC_TIX = "https://www.passo.com.tr/tr/etkinlik-grubu/culturel-codes-kulturel-kodlar-immersif-dijital-sergi-studio-hatch-bursa-bilet-passo/1463613";   // Cultural Codes Passo (Flow'da bilet_url boşsa bu kullanılır)
-  const ALLSH = (window.HATCH_SHOWS||[]).map(g=>({ ...g, date:g.start||"2000-01-01", end:g.end||FOREVER, show:true, ...(!g.ticketUrl&&/cultural codes of t/i.test((g.title&&g.title.tr)||"")?{ticketUrl:CC_TIX}:{}) })).filter(g=>g.end>=today());
+  const ALLSH = (window.HATCH_SHOWS||[]).map(g=>({ ...g, date:g.start||"2000-01-01", end:g.end||FOREVER, show:true, ...(/cultural codes of t/i.test((g.title&&g.title.tr)||"")?{ ticketUrl:g.ticketUrl||CC_TIX, image:"assets/cultural-codes/hero-foy.jpg", durationMin:28,
+      short:{tr:"Pazırık halısından günümüze uzanan 2.500 yıllık bir görsel bellek yolculuğu. Işık, ses ve hareketle 28 dakikalık immersive deneyim.", en:"A 2,500-year journey through visual memory, from the Pazyryk carpet to today. A 28-minute immersive experience in light, sound and motion."} }:{}) })).filter(g=>g.end>=today());
   const SH = ALLSH.filter(g=>g.cat!=="galeri");   // biletli immersive gösterimler
   const GL = ALLSH.filter(g=>g.cat==="galeri");   // Dijital Galeri: ücretsiz eserler
   const shUrl = g => /cultural codes of t/i.test((g.title&&g.title.tr)||"") ? `cultural-codes.html${qs()}` : `gosterim.html${qs({id:g.id})}`;   // kendi özel sayfası olan gösterim
@@ -185,7 +186,7 @@
         ${f.show&&f.artist&&/cultural codes of t/i.test(f.title.tr||"")?`<div class="hx-art"><img src="${CC_A}hakan-yilmaz.jpg" alt="" width="56" height="56"><span><small class="mono">${lang==="tr"?"Sanatçı":"Artist"}</small><b>Hakan Yılmaz</b><em>${lang==="tr"?"Sanat tarihçisi · Çağdaş medya sanatçısı":"Art historian · Contemporary media artist"}</em></span></div>`:""}<div class="slots">${f.show && !simdi ? "" : f.show && !f.times.length && L(f.hours) ? `<div class="slots-l">${esc(t().shHours)}</div><div class="slots-r"><span class="slot next">${esc(L(f.hours))}</span></div>` : slotsHtml(f)}</div>
         <div class="hero-cta">${f.soldOut?soldBtn():""}${f.ticketUrl&&!f.soldOut?`<a class="btn btn-white" href="${esc(f.ticketUrl)}" target="_blank" rel="noopener">${esc(t().buy)} <span class="arr">${ARR}</span></a>`:""}<a class="btn ${f.ticketUrl&&!f.soldOut?"btn-line":"btn-white"}" href="${fUrl}">${esc(f.show?t().explore:t().details)}</a></div>
       </div>
-      <div class="hero-art tech"><img class="${f.blend?"blend":""}" src="${esc(f.show&&/cultural codes of t/i.test(f.title.tr||"")?CC_A+"hero-loop.jpg":f.image)}" alt="" fetchpriority="high">${f.durationMin?`<div class="badge-40"><b>${f.durationMin}'</b><small>${esc(t().minutes)}</small></div>`:""}</div>
+      <div class="hero-art tech"><img class="${f.blend?"blend":""}" src="${esc(f.show&&/cultural codes of t/i.test(f.title.tr||"")?CC_A+"hero-foy.jpg":f.image)}" alt="" fetchpriority="high">${f.durationMin?`<div class="badge-40"><b>${f.durationMin}'</b><small>${esc(t().minutes)}</small></div>`:""}</div>
     </div>`;
     }
     heroVideo();
@@ -660,7 +661,7 @@
   const ccC = () => CC[lang]||CC.tr;
   const ccAcik = () => new Date() >= CC_ILK;
   // ana sayfa banner'ı (hero'nun altında) ve diğer sayfalardaki üst bant
-  const ccStrip = () => { const c=ccC(), on=ccAcik(); return `<a class="cc-strip" href="cultural-codes.html${qs()}"><img class="cc-s-img" src="${CC_A}hero-loop.jpg" alt="" loading="lazy"><div class="wrap">
+  const ccStrip = () => { const c=ccC(), on=ccAcik(); return `<a class="cc-strip" href="cultural-codes.html${qs()}"><img class="cc-s-img" src="${CC_A}hero-foy.jpg" alt="" loading="lazy"><div class="wrap">
       <span class="cc-s-eye mono">${esc(on?c.bandOn:(lang==="tr"?"Çok yakında":"Coming soon"))}</span>
       <span class="cc-s-t"><small class="mono">${esc(c.title)}</small><b lang="en">Cultural <i>Codes of Türkiye</i></b><em>${esc(on?c.bandOn:(lang==="tr"?"İlk gösterim 8 Ocak 2027":"Opens 8 January 2027"))}<span class="cc-s-hq"> · studio HATCH</span></em></span>
       <span class="cc-s-btn">${esc(c.bandBtn)} <span class="arr">${ARR}</span></span></div></a>`; };
@@ -680,7 +681,7 @@
         <button class="st-play" type="button" aria-label="${lang==="tr"?"Oynat":"Play"}"><svg width="30" height="30" viewBox="0 0 10 10"><path d="M2.5 1.2l6.2 3.8-6.2 3.8z" fill="currentColor"/></svg></button>
         <button class="st-snd" type="button" aria-label="${lang==="tr"?"Sesi aç":"Unmute"}" data-off="1">${SND_OFF}</button></div>`;
     $("#cc").innerHTML = `
-    <section class="cc-hero"><div class="cc-bg"><img src="${A}hero-loop.jpg" alt="" fetchpriority="high"></div>
+    <section class="cc-hero"><div class="cc-bg"><img src="${A}hero-foy.jpg" alt="" fetchpriority="high"></div>
       <div class="wrap"><div class="cc-hero-t rv">
         <a class="cc-back mono" href="index.html${qs()}#gosterimler">← ${esc(c.back)}</a>
         <span class="cc-eye mono"><i></i>${esc(on?c.eyeOn:c.eye)}</span>
@@ -713,14 +714,6 @@
       <div class="rv"><span class="cc-k mono">05 / ${esc(c.nlK)}</span><h2 class="h2">${esc(c.nlH)}</h2><p class="sub">${esc(c.nlP)}</p><img class="cc-cini" src="${A}cini.png" alt="" loading="lazy"></div>
       <div class="card rv">${nlFormHtml()}</div>
     </div></section>`;
-    // arka plan videosu: yalnız masaüstü; telefonda, veri tasarrufunda ve "hareketi azalt"ta görsel kalır
-    const bg=$(".cc-bg");
-    if(bg && matchMedia("(min-width:981px)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)){
-      const v=document.createElement("video"); v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true; v.preload="auto";
-      v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("aria-hidden","true"); v.tabIndex=-1; v.src=A+"hero-loop.mp4";
-      v.addEventListener("playing",()=>bg.classList.add("vid-on"),{once:true}); v.addEventListener("error",()=>v.remove(),{once:true});
-      bg.appendChild(v); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
-    }
   }
   function render(){ shell(); const pg=document.body.dataset.page; if(pg==="event") eventPage(); else if(pg==="show") showPage(); else if(pg==="kvkk") kvkkPage(); else if(pg==="hatchup") window.hatchupPage(); else if(pg==="katil") window.katilPage(); else if(pg==="mc") window.mcPage(); else if(pg==="visit") visitPage(); else if(pg==="cc") ccPage(); else home(); reveal(); stories(); }
   window.addEventListener("scroll", ()=>$(".hd").classList.toggle("scrolled", scrollY>8), { passive:true });
