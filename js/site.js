@@ -36,7 +36,8 @@
   const allDay = () => lang==="tr" ? "Tüm gün" : "All day";
   const timeTxt = e => !e.times.length ? allDay() : e.endTime ? `${e.times[0]}–${e.endTime}` : e.times.join(" · ");
   // gösterimler: etkinlik yardımcılarıyla uyumlu olsun diye date/end alanları da var
-  const ALLSH = (window.HATCH_SHOWS||[]).map(g=>({ ...g, date:g.start||"2000-01-01", end:g.end||FOREVER, show:true })).filter(g=>g.end>=today());
+  const CC_TIX = "https://www.passo.com.tr/tr/etkinlik-grubu/culturel-codes-kulturel-kodlar-immersif-dijital-sergi-studio-hatch-bursa-bilet-passo/1463613";   // Cultural Codes Passo (Flow'da bilet_url boşsa bu kullanılır)
+  const ALLSH = (window.HATCH_SHOWS||[]).map(g=>({ ...g, date:g.start||"2000-01-01", end:g.end||FOREVER, show:true, ...(!g.ticketUrl&&/cultural codes of t/i.test((g.title&&g.title.tr)||"")?{ticketUrl:CC_TIX}:{}) })).filter(g=>g.end>=today());
   const SH = ALLSH.filter(g=>g.cat!=="galeri");   // biletli immersive gösterimler
   const GL = ALLSH.filter(g=>g.cat==="galeri");   // Dijital Galeri: ücretsiz eserler
   const shUrl = g => /cultural codes of t/i.test((g.title&&g.title.tr)||"") ? `cultural-codes.html${qs()}` : `gosterim.html${qs({id:g.id})}`;   // kendi özel sayfası olan gösterim
@@ -626,35 +627,35 @@
   const CC = {
     tr:{ title:"Immersive dijital sergi", eye:"Immersive dijital sergi · Çok yakında", eyeOn:"Immersive dijital sergi · Şimdi gösterimde",
       lead:"Bozkırdan imparatorluğa, 2500 yıllık görsel kültür. Çinilerin, desenlerin ve kemerlerin sakladığı kodlar ışık, ses ve hareketle studio HATCH'in immersive odasında yeniden canlanıyor.",
-      ilk:"İlk gösterim", tarih:"8 Ocak 2027", tixK:"Bilet", tixV:"Çok yakında Passo'da", gun:"gün kaldı", cta1:"İlk sen haberdar ol", cta2:"Teaser'ı izle",
+      ilk:"İlk gösterim", tarih:"8 Ocak 2027", tixK:"Bilet", tixV:"Satışta · Passo", gun:"gün kaldı", cta1:"Bilet al", cta2:"Teaser'ı izle",
       aboutK:"Sergi", aboutH:"Anadolu'nun görsel hafızası, dijital bir anlatıda.",
       about:["Cultural Codes of Türkiye, Anadolu'nun yüzyıllar boyunca biriktirdiği görsel dili bugünün teknolojisiyle yeniden okuyan immersive bir dijital sergi.",
              "Çini motiflerinden geometrik yıldız desenlerine, taç kapılardan minyatür figürlerine uzanan bir yolculuk; görüntüler duvarlardan zemine akarken odanın dört bir yanını sarıyor.",
              "Sergi, Hakan Yılmaz Studio imzası taşıyor."],
-      facts:[["Tür","Immersive dijital sergi"],["Üretim","Hakan Yılmaz Studio"],["İlk gösterim","8 Ocak 2027"],["Yer","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Bilet","Biletler çok yakında Passo'da. Bültene kaydol, satış açılınca ilk sen duy."]],
+      facts:[["Tür","Immersive dijital sergi"],["Üretim","Hakan Yılmaz Studio"],["İlk gösterim","8 Ocak 2027"],["Yer","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Bilet","Biletler Passo'da satışta."]],
       artK:"Sanatçı", artName:"Hakan Yılmaz", artRole:"Sanat tarihçisi · Çağdaş medya sanatçısı",
       art:["Hakan Yılmaz, İstanbul'da çalışan bir sanat tarihçisi ve çağdaş medya sanatçısı. Mimar Sinan Güzel Sanatlar Üniversitesi Sanat Tarihi bölümünden mezun olan Yılmaz; çini, ebru, minyatür, tezhip ve hat gibi geleneksel Türk sanatlarını yapay zekâ dahil güncel dijital araçlarla yeniden yorumluyor.",
            "Selçuklu geometrisi, Osmanlı minyatürü ve tezhibi en çok beslendiği kaynaklar arasında. 14. yüzyıl çini motiflerinden yola çıkan “Gate of Eternity” serisi New York'taki Metropolitan Museum'a kadar uzandı; işleri İBB Dijital Deneyim Merkezi'ndeki “Gelenekten Geleceğe” sergisinde de yer aldı."],
       artQ:"Kendi kültüründe kök salmayan bir sanatçı, başka hiçbir kültürde kök salamaz.",
       teaserH:"Bir dakikalık ön bakış", teaserP:"Sesi açmak için hoparlör simgesine dokun.", vGenis:"Cultural Codes of Türkiye teaser (yatay)", vDikey:"Cultural Codes of Türkiye teaser (dikey)",
       galK:"Görseller", galH:"Kodlar, kemerler, renkler", galOpen:"Görseli büyüt",
-      nlK:"Haber al", nlH:"Biletler açıldığında ilk sen duy.", nlP:"Cultural Codes of Türkiye'nin bilet satışı ve özel seansları bültende ilk duyurulur.",
+      nlK:"Haber al", nlH:"Özel seansları ilk sen duy.", nlP:"Cultural Codes of Türkiye'nin özel seansları ve yeni programlar bültende ilk duyurulur.",
       back:"Immersive Gösterimler", band:"Çok yakında · İlk gösterim 8 Ocak 2027", bandOn:"Şimdi gösterimde", bandBtn:"Keşfet" },
     en:{ title:"Immersive digital exhibition", eye:"Immersive digital exhibition · Coming soon", eyeOn:"Immersive digital exhibition · Now showing",
       lead:"From the steppe to an empire: 2,500 years of visual culture. The codes hidden in tiles, patterns and arches come alive with light, sound and motion in studio HATCH's immersive room.",
-      ilk:"Opens", tarih:"8 January 2027", tixK:"Tickets", tixV:"Soon on Passo", gun:"days to go", cta1:"Be the first to know", cta2:"Watch the teaser",
+      ilk:"Opens", tarih:"8 January 2027", tixK:"Tickets", tixV:"On sale · Passo", gun:"days to go", cta1:"Buy tickets", cta2:"Watch the teaser",
       aboutK:"Exhibition", aboutH:"Anatolia's visual memory, told digitally.",
       about:["Cultural Codes of Türkiye is an immersive digital exhibition that rereads the visual language Anatolia has built up over centuries through today's technology.",
              "A journey from tile motifs to geometric star patterns, from monumental portals to miniature figures, with images flowing from the walls to the floor all around you.",
              "The exhibition is created by Hakan Yılmaz Studio."],
-      facts:[["Type","Immersive digital exhibition"],["Created by","Hakan Yılmaz Studio"],["Opens","8 January 2027"],["Venue","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Tickets","Tickets on Passo very soon. Join the newsletter to hear first when sales open."]],
+      facts:[["Type","Immersive digital exhibition"],["Created by","Hakan Yılmaz Studio"],["Opens","8 January 2027"],["Venue","studio HATCH · High Garden AVM, Nilüfer / Bursa"],["Tickets","Tickets on sale on Passo."]],
       artK:"Artist", artName:"Hakan Yılmaz", artRole:"Art historian · Contemporary media artist",
       art:["Hakan Yılmaz is an art historian and contemporary media artist based in Istanbul. A graduate of the Art History department at Mimar Sinan Fine Arts University, he reinterprets traditional Turkish arts such as tile, marbling, miniature, illumination and calligraphy through today's digital tools, including artificial intelligence.",
            "Seljuk geometry, Ottoman miniatures and illumination are among his main sources of inspiration. His “Gate of Eternity” series, built on 14th-century tile motifs, made its way to the Metropolitan Museum in New York, and his work was featured in the “From Tradition to the Future” exhibition at the IBB Digital Experience Center."],
       artQ:"An artist who is not rooted in their own culture cannot take root in any other culture.",
       teaserH:"A one-minute preview", teaserP:"Tap the speaker icon to turn the sound on.", vGenis:"Cultural Codes of Türkiye teaser (landscape)", vDikey:"Cultural Codes of Türkiye teaser (vertical)",
       galK:"Images", galH:"Codes, arches, colours", galOpen:"Open image",
-      nlK:"Stay posted", nlH:"Hear first when tickets go on sale.", nlP:"Ticket sales and special sessions for Cultural Codes of Türkiye are announced in the newsletter first.",
+      nlK:"Stay posted", nlH:"Hear about special sessions first.", nlP:"Special sessions for Cultural Codes of Türkiye and new programmes are announced in the newsletter first.",
       back:"Immersive Shows", band:"Coming soon · Opens 8 January 2027", bandOn:"Now showing", bandBtn:"Explore" } };
   const ccC = () => CC[lang]||CC.tr;
   const ccAcik = () => new Date() >= CC_ILK;
@@ -685,8 +686,8 @@
         <span class="cc-eye mono"><i></i>${esc(on?c.eyeOn:c.eye)}</span>
         <h1 lang="en"><b>Cultural</b><span>Codes of Türkiye</span></h1>
         <p class="lead">${esc(c.lead)}</p>
-        <div class="cc-date"><div><small class="mono">${esc(c.ilk)}</small><b>${esc(c.tarih)}</b></div>${gun>0?`<div class="cc-cd"><b>${gun}</b><small>${esc(c.gun)}</small></div>`:""}${on?"":`<div class="cc-tix"><small class="mono">${esc(c.tixK)}</small><b>${esc(c.tixV)}</b></div>`}</div>
-        <div class="hero-cta"><a class="btn btn-white" href="#haber">${esc(c.cta1)} <span class="arr">${ARR}</span></a><a class="btn cc-ghost" href="#teaser">▶ ${esc(c.cta2)}</a></div>
+        <div class="cc-date"><div><small class="mono">${esc(c.ilk)}</small><b>${esc(c.tarih)}</b></div>${gun>0?`<div class="cc-cd"><b>${gun}</b><small>${esc(c.gun)}</small></div>`:""}${on?"":`<a class="cc-tix" href="${CC_TIX}" target="_blank" rel="noopener" style="color:inherit"><small class="mono">${esc(c.tixK)}</small><b>${esc(c.tixV)}</b></a>`}</div>
+        <div class="hero-cta"><a class="btn btn-white" href="${CC_TIX}" target="_blank" rel="noopener">${esc(c.cta1)} <span class="arr">${ARR}</span></a><a class="btn cc-ghost" href="#teaser">▶ ${esc(c.cta2)}</a></div>
       </div></div></section>
     <section class="sec cc-about"><div class="wrap cc-about-g">
       <div class="rv"><span class="cc-k mono">01 / ${esc(c.aboutK)}</span><h2 class="h2">${esc(c.aboutH)}</h2>${c.about.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
